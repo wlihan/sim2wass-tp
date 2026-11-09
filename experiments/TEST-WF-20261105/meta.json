@@ -1,0 +1,32 @@
+{
+  "id": "TEST-WF-20261105",
+  "description": "工作流最小验证",
+  "started_at": "2026-11-05T09:30:57.312521+08:00",
+  "command": [
+    "/home/lyh/miniconda3/envs/sim2wass/bin/python",
+    "-c",
+    "print('experiment runner ok')"
+  ],
+  "command_text": "/home/lyh/miniconda3/envs/sim2wass/bin/python -c 'print('\"'\"'experiment runner ok'\"'\"')'",
+  "cwd": "/home/lyh/sim2wass",
+  "git_commit": "89a6af7dca183bb41a3eac3f4fd39f3b93e188ea",
+  "git_branch": "master",
+  "git_dirty": true,
+  "git_status_sha256": "e3c3344cf9b076e86aae7d2643ffd6bad2d56a48ce912a9e537d353e690d7742",
+  "data_registry_sha256": "1a582a2c6f021c6d633d3037ffa42669278a3cc5a92da18cc3eb81e800642818",
+  "environment": {
+    "python": "3.11.16",
+    "platform": "Linux-6.11.0-17-generic-x86_64-with-glibc2.39",
+    "torch": "2.14.0+cu126",
+    "torchvision": "0.29.0+cu126",
+    "cuda_available": true,
+    "torch_cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  },
+  "status": "completed",
+  "finished_at": "2026-11-05T09:30:58.450350+08:00",
+  "return_code": 0,
+  "artifact_sha256": {
+    "command.txt": "330b15a077e0e80ff8c0ec28694113c3e820a1d8935040b402ada70b1f7afc17"
+  }
+}

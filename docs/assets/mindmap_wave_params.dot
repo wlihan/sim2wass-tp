@@ -1,0 +1,92 @@
+digraph WaveParams {
+  rankdir=LR;
+  bgcolor="white";
+  splines=spline;
+  nodesep=0.30;
+  ranksep=1.05;
+  fontname="Noto Sans CJK SC";
+  node [fontname="Noto Sans CJK SC", shape=box, style="rounded,filled",
+        penwidth=1.3, fontsize=12, margin="0.20,0.16"];
+  edge [fontname="Noto Sans CJK SC", color="#999999", penwidth=1.2,
+        arrowsize=0.7, fontsize=10];
+
+  root [label="波浪参数解算\n静态时序  vs  动态单帧", shape=ellipse, style="filled",
+        fillcolor="#1f3b57", fontcolor="white", fontsize=22, penwidth=0,
+        margin="0.35,0.30"];
+
+  A [label=<<table border="0" cellborder="0" cellspacing="3" cellpadding="2">
+      <tr><td align="left"><b>① WASS 现有时序解算</b></td></tr>
+      <tr><td align="left">逐帧重建 → 网格 → Z[count, Y, X]</td></tr>
+      <tr><td align="left">每个格点一条时序  ζ_k</td></tr>
+      <tr><td align="left">Welch 谱估计 → S(f)  (csd, nperseg=512)</td></tr>
+      <tr><td align="left">谱矩 m_n = ∫ fⁿ S df</td></tr>
+      <tr><td align="left">Hm0 = 4√m0 ； Tp ； Tm01 = m0/m1 ； Tz = √(m0/m2)</td></tr>
+      <tr><td align="left">前提：平台静止 → 欧拉时序</td></tr>
+      <tr><td align="left"><font color="#c0392b">实测：Hs 偏低 27%  (1.751 → 1.284 m)</font></td></tr>
+     </table>>, fillcolor="#e8f6ee", color="#2e7d4f"];
+
+  B [label=<<table border="0" cellborder="0" cellspacing="3" cellpadding="2">
+      <tr><td align="left"><b>② 动态平台的问题</b></td></tr>
+      <tr><td align="left">cam0 = 重建参考系，与平台刚性固连</td></tr>
+      <tr><td align="left">平台一动 → 格点每帧对应不同世界位置</td></tr>
+      <tr><td align="left">遭遇频率  ω_e = ω − k·U</td></tr>
+      <tr><td align="left"><font color="#c0392b">kU/ω ≈ 0.72（迎浪/随浪 ±72%）</font></td></tr>
+      <tr><td align="left">多帧平面平均失去物理意义</td></tr>
+     </table>>, fillcolor="#fdecea", color="#c0392b"];
+
+  C [label=<<table border="0" cellborder="0" cellspacing="3" cellpadding="2">
+      <tr><td align="left"><b>③ 单帧解算（快照）</b></td></tr>
+      <tr><td align="left">单帧 ζ(x,y) → 2D FFT → E(kx,ky)</td></tr>
+      <tr><td align="left">Δk = 2π/L ； k = √(kx²+ky²) ； λ = 2π/k</td></tr>
+      <tr><td align="left">可得：Hs_spatial、λp、kp</td></tr>
+      <tr><td align="left">色散推断周期：ω = √(g·kp) → Tp</td></tr>
+      <tr><td align="left"><font color="#c0392b">不可得：波向(±180°)、Tm、方向谱</font></td></tr>
+      <tr><td align="left"><font color="#2e7d4f">优点：空间量免疫多普勒</font></td></tr>
+     </table>>, fillcolor="#e6f1fb", color="#2f6fb0"];
+
+  D [label=<<table border="0" cellborder="0" cellspacing="3" cellpadding="2">
+      <tr><td align="left"><b>④ 单帧解算的缺陷（核心）</b></td></tr>
+      <tr><td align="left"><font color="#b8860b">视场 &lt; 主导波长：L/λ = 30/44.4 = 0.69</font></td></tr>
+      <tr><td align="left"><font color="#b8860b">kp &lt; Δk：主波占不满一个谱 bin</font></td></tr>
+      <tr><td align="left">只可分辨短波  L ≳ 3λ → T ≲ 2.5 s</td></tr>
+      <tr><td align="left">方向 ±180° 歧义（需 ≥2 帧）</td></tr>
+      <tr><td align="left">依赖 线性/深水/单波系 色散假设</td></tr>
+      <tr><td align="left">独立样本不足  N_eff ≈ 0.9</td></tr>
+      <tr><td align="left">参数域平均有 Jensen 偏差（应先谱域合并）</td></tr>
+      <tr><td align="left">视场开大 ⟂ 深度精度：ΔZ = Z²/(fB)·Δd</td></tr>
+     </table>>, fillcolor="#fff6e0", color="#d98c00"];
+
+  E [label=<<table border="0" cellborder="0" cellspacing="3" cellpadding="2">
+      <tr><td align="left"><b>⑤ 滑窗修正评估</b></td></tr>
+      <tr><td align="left">海况准平稳（10 s）—— 假设合理</td></tr>
+      <tr><td align="left">N_eff ≈ (Tw/Tp)·(L/λ)² ≈ 0.9</td></tr>
+      <tr><td align="left">10 s ≈ 2 个波周期 → 独立信息不足</td></tr>
+      <tr><td align="left">只压帧间不相关噪声，压不掉采样涨落</td></tr>
+      <tr><td align="left"><font color="#2e7d4f">应谱域合并，而非参数域平均</font></td></tr>
+     </table>>, fillcolor="#efe9fb", color="#6c4fc0"];
+
+  F [label=<<table border="0" cellborder="0" cellspacing="3" cellpadding="2">
+      <tr><td align="left"><b>⑥ 建议路线</b></td></tr>
+      <tr><td align="left">充分性判据：L/λ ≳ 3</td></tr>
+      <tr><td align="left">滑窗时空 (k,ω) 联合估计</td></tr>
+      <tr><td align="left">谱域合并 + 色散约束</td></tr>
+      <tr><td align="left">声明可分辨波段</td></tr>
+      <tr><td align="left">空间量做多普勒交叉校验</td></tr>
+      <tr><td align="left">窗口 Tw ≳ 5–10 Tp；世界系配准 + 遭遇校正</td></tr>
+     </table>>, fillcolor="#e0f5f5", color="#0f9b9b"];
+
+  root -> A [color="#2e7d4f", penwidth=2.0];
+  root -> B [color="#c0392b", penwidth=2.0];
+  root -> C [color="#2f6fb0", penwidth=2.0];
+  root -> D [color="#d98c00", penwidth=2.0];
+  root -> E [color="#6c4fc0", penwidth=2.0];
+  root -> F [color="#0f9b9b", penwidth=2.0];
+
+  A -> B [label="平台运动\n打破前提", color="#c0392b", style=dashed, fontcolor="#c0392b", constraint=false];
+  B -> C [label="改用\n单帧", color="#2f6fb0", style=dashed, fontcolor="#2f6fb0", constraint=false];
+  C -> D [label="存在\n硬约束", color="#d98c00", style=dashed, fontcolor="#d98c00", constraint=false];
+  D -> E [label="滑窗\n能否补救", color="#6c4fc0", style=dashed, fontcolor="#6c4fc0", constraint=false];
+  E -> F [label="结论\n与路线", color="#0f9b9b", style=dashed, fontcolor="#0f9b9b", constraint=false];
+
+  D -> F [label="视场受限\n是根本矛盾", color="#0f9b9b", style=dotted, fontcolor="#0f9b9b", constraint=false];
+}

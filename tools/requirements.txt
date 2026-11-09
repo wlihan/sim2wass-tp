@@ -1,0 +1,6 @@
+numpy
+scipy
+netCDF4
+opencv-python-headless
+xarray
+dask

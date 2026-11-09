@@ -1,0 +1,1 @@
+/home/lyh/miniconda3/envs/sim2wass/bin/python -c 'print('"'"'experiment runner ok'"'"')'
