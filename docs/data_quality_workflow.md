@@ -117,6 +117,7 @@ run 自己的浮标序列覆盖该标签。
          "/media/lyh/新加卷/sim2wass_datasets/tp_balance_low*" \
          "/media/lyh/新加卷/sim2wass_datasets/tp_balance_high*" \
          "/media/lyh/新加卷/sim2wass_datasets/tp_balance_mode*" \
+  --sequence-length 60 \
   --group-counts 10 20 40 60 80 91 \
   --repeats 10 \
   --holdout-fraction 0.2 \

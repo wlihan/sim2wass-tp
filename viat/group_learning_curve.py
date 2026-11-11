@@ -409,7 +409,10 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="按独立波浪组数量绘制 Tp 学习曲线")
     parser.add_argument("--runs", nargs="+", required=True)
     parser.add_argument("--image-size", type=int, default=192)
-    parser.add_argument("--sequence-length", type=int, default=50)
+    parser.add_argument(
+        "--sequence-length", type=int, default=60,
+        help="时间窗帧数；默认 60 帧 = 30 s @ 2 Hz",
+    )
     parser.add_argument("--stride", type=int, default=32)
     parser.add_argument("--group-counts", nargs="+", type=int,
                         default=[4, 6, 8, 10])

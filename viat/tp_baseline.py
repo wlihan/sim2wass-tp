@@ -126,7 +126,10 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Tp 图像频率/空间尺度基线")
     p.add_argument("--runs", nargs="+", required=True)
     p.add_argument("--image-size", type=int, default=192)
-    p.add_argument("--sequence-length", type=int, default=50)
+    p.add_argument(
+        "--sequence-length", type=int, default=60,
+        help="时间窗帧数；默认 60 帧 = 30 s @ 2 Hz",
+    )
     p.add_argument("--stride", type=int, default=32)
     p.add_argument("--folds", type=int, default=11)
     p.add_argument("--feature-set", choices=["both", "temporal", "spatial"],
