@@ -19,6 +19,7 @@ import numpy as np
 from . import metrics as M
 from .config import ViAtConfig
 from .dataset import load_runs
+from .dispersion_features import load_or_build_dispersion
 from .scale_features import load_or_build_scale
 from .temporal_features import load_or_build
 
@@ -345,7 +346,8 @@ def _extract_features(runs, cfg, feature_set: str):
     feature_rows, truth, run_group, run_hs, run_recorded = [], [], [], [], []
     for index, run in enumerate(runs, start=1):
         parts = []
-        if feature_set in ("temporal", "temporal+scale"):
+        if feature_set in ("temporal", "temporal+scale",
+                           "temporal+dispersion", "temporal+scale+dispersion"):
             parts.append(load_or_build(
                 run.path,
                 run.frames,
@@ -357,8 +359,18 @@ def _extract_features(runs, cfg, feature_set: str):
                 cfg.cam,
                 cfg.cache_dir,
             ))
-        if feature_set in ("scale", "temporal+scale"):
+        if feature_set in ("scale", "temporal+scale", "temporal+scale+dispersion"):
             parts.append(load_or_build_scale(
+                run,
+                cfg.image_size,
+                cfg.sequence_length,
+                cfg.stride,
+                cfg.fit,
+                cfg.cache_dir,
+            ))
+        if feature_set in ("dispersion", "temporal+dispersion",
+                           "temporal+scale+dispersion"):
+            parts.append(load_or_build_dispersion(
                 run,
                 cfg.image_size,
                 cfg.sequence_length,
@@ -418,7 +430,11 @@ def main(argv=None) -> int:
                         default=[4, 6, 8, 10])
     parser.add_argument(
         "--feature-set",
-        choices=["temporal", "scale", "temporal+scale"],
+        choices=[
+            "temporal", "scale", "dispersion",
+            "temporal+scale", "temporal+dispersion",
+            "temporal+scale+dispersion",
+        ],
         default="temporal",
     )
     parser.add_argument("--repeats", type=int, default=10)
