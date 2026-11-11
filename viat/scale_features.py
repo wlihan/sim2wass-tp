@@ -22,8 +22,8 @@ from scipy.ndimage import gaussian_filter1d
 
 SCALE_FEATURE_DIM = 37
 _CORNER_XY = np.asarray([
-    [0.12, 0.58],
-    [0.88, 0.58],
+    [0.12, 0.10],
+    [0.88, 0.10],
     [0.88, 0.98],
     [0.12, 0.98],
 ], dtype=np.float64)
@@ -79,11 +79,12 @@ def _metric_quad(
     manifest: dict,
     image_size: int,
     fit: str,
+    corner_xy: np.ndarray,
 ) -> tuple[float, float]:
     width = int(manifest["image_width"])
     height = int(manifest["image_height"])
     pixels = _resized_to_original(
-        _CORNER_XY * np.asarray([image_size, image_size], dtype=np.float64),
+        corner_xy * np.asarray([image_size, image_size], dtype=np.float64),
         image_size,
         fit,
         width,
@@ -180,14 +181,25 @@ def extract_window_scale(
     picks = np.linspace(0, len(frames) - 1, min(5, len(frames))).astype(int)
     rows = []
     for idx in picks:
-        width_m, height_m = _metric_quad(
-            np.asarray(poses[idx]["cam0_world"], dtype=np.float64),
-            manifest,
-            image_size,
-            fit,
-        )
+        top = float(_CORNER_XY[0, 1])
+        while True:
+            corner_xy = _CORNER_XY.copy()
+            corner_xy[:2, 1] = top
+            try:
+                width_m, height_m = _metric_quad(
+                    np.asarray(poses[idx]["cam0_world"], dtype=np.float64),
+                    manifest,
+                    image_size,
+                    fit,
+                    corner_xy,
+                )
+                break
+            except ValueError:
+                if top >= 0.58:
+                    raise
+                top = min(0.58, top + 0.04)
         source = _resized_to_original(
-            _CORNER_XY * np.asarray([image_size, image_size], dtype=np.float64),
+            corner_xy * np.asarray([image_size, image_size], dtype=np.float64),
             image_size,
             fit,
             int(manifest["image_width"]),
@@ -240,7 +252,10 @@ def load_or_build_scale(
 ) -> np.ndarray:
     base = (
         Path(run.path) / cache_dir
-        / f"scale_s{image_size}_T{sequence_length}_S{stride}_{fit}"
+        / (
+            f"scale_s{image_size}_T{sequence_length}_S{stride}_{fit}"
+            f"_top{_CORNER_XY[0, 1]:.2f}"
+        )
     )
     feature_path = base.with_suffix(".npy")
     meta_path = base.with_name(base.name + "_meta.json")
