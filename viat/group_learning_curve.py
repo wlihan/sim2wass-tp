@@ -203,6 +203,49 @@ def _tp_balance_weights(
     return weights
 
 
+def _variance_calibration(
+    selected: list[str],
+    group_rows: dict[str, np.ndarray],
+    truth: np.ndarray,
+    X: np.ndarray,
+    lam: float,
+) -> tuple[float, float, float]:
+    """Fit an affine, variance-expanding calibration from training-group OOF."""
+    n_folds = min(5, len(selected))
+    full_pred = np.full(len(truth), np.nan, dtype=np.float64)
+    for fold in range(n_folds):
+        val_groups = set(selected[fold::n_folds])
+        fit_groups = [group for group in selected if group not in val_groups]
+        fit_rows = _group_windows(group_rows, fit_groups)
+        val_rows = _group_windows(group_rows, sorted(val_groups))
+        model = _ridge_fit(X[fit_rows], truth[fit_rows], lam)
+        full_pred[val_rows] = _ridge_predict(X[val_rows], model)
+
+    target, output = [], []
+    for group in selected:
+        rows = group_rows[group]
+        target.append(float(np.mean(truth[rows])))
+        output.append(float(np.mean(full_pred[rows])))
+    target = np.asarray(target)
+    output = np.asarray(output)
+    target_mean = float(target.mean())
+    output_mean = float(output.mean())
+    denominator = float(np.sum((output - output_mean) ** 2))
+    slope = (
+        float(np.sum((output - output_mean) * (target - target_mean))
+              / max(denominator, 1e-12))
+        if denominator > 1e-12 else 1.0
+    )
+    return target_mean, output_mean, float(np.clip(slope, 0.5, 3.0))
+
+
+def _apply_variance_calibration(
+    pred: np.ndarray, params: tuple[float, float, float]
+) -> np.ndarray:
+    target_mean, output_mean, slope = params
+    return target_mean + slope * (pred - output_mean)
+
+
 def _extract_features(runs, cfg, feature_set: str):
     feature_rows, truth, run_group, run_hs, run_recorded = [], [], [], [], []
     for index, run in enumerate(runs, start=1):
@@ -289,6 +332,11 @@ def main(argv=None) -> int:
         action="store_true",
         help="按 3–5/5–7/7–10 s 分箱逆频率加权训练组",
     )
+    parser.add_argument(
+        "--variance-calibration",
+        action="store_true",
+        help="用训练组 OOF 预测拟合保序方差校准",
+    )
     parser.add_argument("--lambdas", nargs="+", type=float,
                         default=[0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0])
     parser.add_argument("--seed", type=int, default=20261111)
@@ -363,6 +411,16 @@ def main(argv=None) -> int:
                 sample_weight[train_rows] if sample_weight is not None else None,
             )
             pred = _ridge_predict(X[test_rows], model)
+            raw_full_pred = np.full(len(truth), np.nan, dtype=np.float64)
+            raw_full_pred[test_rows] = pred
+            raw_metrics = _group_metric(
+                holdout, group_rows, truth, raw_full_pred)
+            variance_slope = float("nan")
+            if args.variance_calibration:
+                calibration = _variance_calibration(
+                    selected, group_rows, truth, X, lam)
+                variance_slope = calibration[2]
+                pred = _apply_variance_calibration(pred, calibration)
             full_pred = np.full(len(truth), np.nan, dtype=np.float64)
             full_pred[test_rows] = pred
             m = _group_metric(holdout, group_rows, truth, full_pred)
@@ -393,6 +451,10 @@ def main(argv=None) -> int:
                 "holdout_groups": len(holdout),
                 "features": X.shape[1],
                 "feature_set": args.feature_set,
+                "variance_calibrated": args.variance_calibration,
+                "variance_slope": variance_slope,
+                "mae_uncalibrated": raw_metrics["mae"],
+                "bias_uncalibrated": raw_metrics["bias"],
                 "balance_tp": args.balance_tp,
                 "mae": m["mae"],
                 "rmse": m["rmse"],

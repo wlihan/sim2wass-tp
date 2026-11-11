@@ -16,6 +16,8 @@ from viat.group_learning_curve import (
     _stratified_holdout,
     _stratified_sample,
     _tp_balance_weights,
+    _apply_variance_calibration,
+    _variance_calibration,
 )
 from viat.grouping import infer_group_id, stable_group_id
 
@@ -194,6 +196,24 @@ class LearningCurveHelpersTest(unittest.TestCase):
         self.assertGreater(weights[0], weights[1])
         self.assertGreater(weights[3], weights[1])
         self.assertAlmostEqual(float(weights.mean()), 1.0)
+
+    def test_variance_calibration_expands_compressed_predictions(self):
+        group_rows = {
+            "a": np.array([0, 1]),
+            "b": np.array([2, 3]),
+            "c": np.array([4, 5]),
+            "d": np.array([6, 7]),
+            "e": np.array([8, 9]),
+        }
+        truth = np.repeat([3.0, 4.0, 6.0, 8.0, 9.0], 2)
+        # One compact feature carries the rank order but has compressed range.
+        X = (truth - 6.0)[:, None] * 0.25
+        params = _variance_calibration(
+            list(group_rows), group_rows, truth, X, lam=0.1)
+        self.assertGreater(params[2], 1.0)
+        calibrated = _apply_variance_calibration(
+            np.asarray([3.75, 6.75]), params)
+        self.assertLess(calibrated[0], calibrated[1])
 
 
 if __name__ == "__main__":
