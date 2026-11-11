@@ -17,6 +17,8 @@ from viat.group_learning_curve import (
     _stratified_sample,
     _tp_balance_weights,
     _apply_variance_calibration,
+    _fit_band_mixture,
+    _predict_model,
     _variance_calibration,
 )
 from viat.grouping import infer_group_id, stable_group_id
@@ -214,6 +216,18 @@ class LearningCurveHelpersTest(unittest.TestCase):
         calibrated = _apply_variance_calibration(
             np.asarray([3.75, 6.75]), params)
         self.assertLess(calibrated[0], calibrated[1])
+
+    def test_band_mixture_predicts_without_group_leakage(self):
+        groups = {
+            f"g{i}": np.asarray([2 * i, 2 * i + 1]) for i in range(9)
+        }
+        truth = np.repeat([3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.0, 3.0, 8.0], 2)
+        X = np.column_stack([truth, truth ** 2])
+        model = _fit_band_mixture(
+            list(groups), groups, truth, X, lam=0.1)
+        pred = _predict_model(np.asarray([[6.0, 36.0], [8.0, 64.0]]), model)
+        self.assertTrue(np.isfinite(pred).all())
+        self.assertLess(pred[0], pred[1])
 
 
 if __name__ == "__main__":

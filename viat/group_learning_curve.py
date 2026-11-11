@@ -50,6 +50,99 @@ def _ridge_predict(X, model):
     return ((X - mean) / scale) @ coef + target_mean
 
 
+def _ridge_fit_multi(
+    X: np.ndarray,
+    y: np.ndarray,
+    lam: float,
+    weights: np.ndarray | None = None,
+):
+    if weights is None:
+        weights = np.ones(len(y), dtype=np.float64)
+    weights = np.asarray(weights, dtype=np.float64)
+    weights = weights / max(float(weights.mean()), 1e-12)
+    mean = np.average(X, axis=0, weights=weights)
+    scale = np.sqrt(np.average((X - mean) ** 2, axis=0, weights=weights))
+    scale[scale < 1e-8] = 1.0
+    Z = (X - mean) / scale
+    target_mean = np.average(y, axis=0, weights=weights)
+    coef = np.linalg.solve(
+        Z.T @ (Z * weights[:, None]) + lam * np.eye(Z.shape[1]),
+        Z.T @ (weights[:, None] * (y - target_mean)),
+    )
+    return mean, scale, target_mean, coef
+
+
+def _ridge_predict_multi(X, model):
+    mean, scale, target_mean, coef = model
+    return ((X - mean) / scale) @ coef + target_mean
+
+
+def _band_labels(values: np.ndarray) -> np.ndarray:
+    return np.searchsorted(np.asarray([5.0, 8.0]), values, side="right")
+
+
+def _fit_band_mixture(
+    selected: list[str],
+    group_rows: dict[str, np.ndarray],
+    truth: np.ndarray,
+    X: np.ndarray,
+    lam: float,
+):
+    train_rows = _group_windows(group_rows, selected)
+    x_train = X[train_rows]
+    y_train = truth[train_rows]
+    bands = _band_labels(y_train)
+    onehot = np.eye(3, dtype=np.float64)[bands]
+    classifier = _ridge_fit_multi(x_train, onehot, lam)
+    global_expert = _ridge_fit(x_train, y_train, lam)
+    experts = []
+    for band in range(3):
+        rows = train_rows[bands == band]
+        row_set = set(rows.tolist())
+        group_count = sum(
+            bool(row_set.intersection(np.asarray(indices).tolist()))
+            for indices in group_rows.values()
+        )
+        experts.append(
+            _ridge_fit(X[rows], truth[rows], lam)
+            if rows.size >= 4 and group_count >= 2 else global_expert
+        )
+    return {"kind": "band_mixture", "classifier": classifier, "experts": experts}
+
+
+def _predict_model(X: np.ndarray, model):
+    if isinstance(model, dict) and model.get("kind") == "band_mixture":
+        logits = _ridge_predict_multi(X, model["classifier"])
+        logits -= logits.max(axis=1, keepdims=True)
+        probability = np.exp(logits / 2.0)
+        probability /= probability.sum(axis=1, keepdims=True)
+        expert_pred = np.column_stack([
+            _ridge_predict(X, expert) for expert in model["experts"]
+        ])
+        return np.sum(probability * expert_pred, axis=1)
+    return _ridge_predict(X, model)
+
+
+def _fit_model(
+    selected: list[str],
+    group_rows: dict[str, np.ndarray],
+    truth: np.ndarray,
+    X: np.ndarray,
+    lam: float,
+    model_kind: str,
+    sample_weight: np.ndarray | None = None,
+):
+    if model_kind == "band-mixture":
+        return _fit_band_mixture(selected, group_rows, truth, X, lam)
+    train_rows = _group_windows(group_rows, selected)
+    return _ridge_fit(
+        X[train_rows],
+        truth[train_rows],
+        lam,
+        sample_weight[train_rows] if sample_weight is not None else None,
+    )
+
+
 def _group_windows(groups: dict[str, list[int]], selected: list[str]) -> np.ndarray:
     return np.asarray(sorted(i for group in selected for i in groups[group]), dtype=int)
 
@@ -209,6 +302,7 @@ def _variance_calibration(
     truth: np.ndarray,
     X: np.ndarray,
     lam: float,
+    model_kind: str = "ridge",
 ) -> tuple[float, float, float]:
     """Fit an affine, variance-expanding calibration from training-group OOF."""
     n_folds = min(5, len(selected))
@@ -218,8 +312,9 @@ def _variance_calibration(
         fit_groups = [group for group in selected if group not in val_groups]
         fit_rows = _group_windows(group_rows, fit_groups)
         val_rows = _group_windows(group_rows, sorted(val_groups))
-        model = _ridge_fit(X[fit_rows], truth[fit_rows], lam)
-        full_pred[val_rows] = _ridge_predict(X[val_rows], model)
+        model = _fit_model(
+            fit_groups, group_rows, truth, X, lam, model_kind)
+        full_pred[val_rows] = _predict_model(X[val_rows], model)
 
     target, output = [], []
     for group in selected:
@@ -337,6 +432,11 @@ def main(argv=None) -> int:
         action="store_true",
         help="用训练组 OOF 预测拟合保序方差校准",
     )
+    parser.add_argument(
+        "--model",
+        choices=["ridge", "band-mixture"],
+        default="ridge",
+    )
     parser.add_argument("--lambdas", nargs="+", type=float,
                         default=[0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0])
     parser.add_argument("--seed", type=int, default=20261111)
@@ -404,13 +504,9 @@ def main(argv=None) -> int:
             )
             lam = _select_lambda(
                 selected, group_rows, truth, X, args.lambdas, sample_weight)
-            model = _ridge_fit(
-                X[train_rows],
-                truth[train_rows],
-                lam,
-                sample_weight[train_rows] if sample_weight is not None else None,
-            )
-            pred = _ridge_predict(X[test_rows], model)
+            model = _fit_model(
+                selected, group_rows, truth, X, lam, args.model, sample_weight)
+            pred = _predict_model(X[test_rows], model)
             raw_full_pred = np.full(len(truth), np.nan, dtype=np.float64)
             raw_full_pred[test_rows] = pred
             raw_metrics = _group_metric(
@@ -418,7 +514,7 @@ def main(argv=None) -> int:
             variance_slope = float("nan")
             if args.variance_calibration:
                 calibration = _variance_calibration(
-                    selected, group_rows, truth, X, lam)
+                    selected, group_rows, truth, X, lam, args.model)
                 variance_slope = calibration[2]
                 pred = _apply_variance_calibration(pred, calibration)
             full_pred = np.full(len(truth), np.nan, dtype=np.float64)
@@ -451,6 +547,7 @@ def main(argv=None) -> int:
                 "holdout_groups": len(holdout),
                 "features": X.shape[1],
                 "feature_set": args.feature_set,
+                "model": args.model,
                 "variance_calibrated": args.variance_calibration,
                 "variance_slope": variance_slope,
                 "mae_uncalibrated": raw_metrics["mae"],
