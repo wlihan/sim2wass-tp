@@ -329,6 +329,10 @@ def _group_rows(rows: list[dict]) -> list[dict]:
                 for token in ("smoke", "calib", "test", "spatial_grid"))
             for row in members
         )
+        configs = {
+            row["config_fingerprint"] for row in members
+            if row["config_fingerprint"]
+        }
         out.append({
             "group_id": group_id,
             "runs": len(members),
@@ -353,6 +357,7 @@ def _group_rows(rows: list[dict]) -> list[dict]:
                 and 0.3 <= group_hs <= 3.0
                 and not group_id.startswith("pending_link:")
                 and source_ok
+                and len(configs) <= 1
             ),
         })
     return out

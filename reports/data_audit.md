@@ -1,18 +1,18 @@
 # sim2wass 数据审计
 
-生成时间：2026-11-11T11:10:13+08:00
+生成时间：2026-11-11T16:36:59+08:00
 
 ## 摘要
 
-- 登记/发现 run：186
-- 当前文件可访问：186
-- 可解析独立波浪组：143
+- 登记/发现 run：204
+- 当前文件可访问：204
+- 可解析独立波浪组：149
 - 核心域候选组（3–10 s，排除 smoke/calib）：119
-- 文件验证可用组：143
-- 状态：{'usable': 184, 'rejected': 2}
-- 平台模式：{'moving': 183, 'unknown': 1, 'stationary': 2}
-- 多 run 波浪组：25
-- 组内相机配置冲突：0
+- 文件验证可用组：149
+- 状态：{'usable': 202, 'rejected': 2}
+- 平台模式：{'moving': 201, 'unknown': 1, 'stationary': 2}
+- 多 run 波浪组：31
+- 组内相机配置冲突：6
 
 ## 海况覆盖
 
@@ -28,6 +28,7 @@
 | tp_balance_20261111_102005_shortmore02 | True | 1 | 1 | 3.07 | 1.55 | 60 | 0.5 | moving |
 | wave_5234c1f43487 | True | 1 | 1 | 3.11 | 0.90 | -60 | 0.5 | moving |
 | tp_balance_20261111_102005_shortmore06 | True | 1 | 1 | 3.23 | 1.41 | -60 | 0.5 | moving |
+| tp_height_20261111_height_shorta | False | 3 | 3 | 3.35 | 0.86 | -60 | 0.5 | moving |
 | tp_balance_20261111_102005_shortmore03 | True | 1 | 1 | 3.36 | 0.86 | -60 | 0.5 | moving |
 | tp_balance_20261111_102005_shortmore01 | True | 1 | 1 | 3.36 | 0.95 | 0 | 0.5 | moving |
 | tp_balance_20261111_102005_short03 | True | 1 | 1 | 3.45 | 1.56 | 0 | 0.5 | moving |
@@ -35,6 +36,7 @@
 | tp_balance_20261111_102005_shortmore04 | True | 1 | 1 | 3.70 | 1.45 | 0 | 0.5 | moving |
 | tp_pilot_smoke_20261102_150626_tp4_w2.8_d0 | False | 1 | 1 | 4.00 | 1.44 | 0 | 0.5 | moving |
 | tp_balance_20261111_102005_short01 | True | 1 | 1 | 4.04 | 0.82 | -60 | 0.5 | moving |
+| tp_height_20261111_height_shortb | False | 3 | 3 | 4.15 | 0.96 | 0 | 0.5 | moving |
 | tp_balance_20261111_102005_short04 | True | 1 | 1 | 4.15 | 0.96 | 0 | 0.5 | moving |
 | tp_pilot_20261102_151136_tp4_w2.8_d180 | True | 3 | 3 | 4.36 | 1.51 | 180 | 0.5;3;6 | moving |
 | tp_balance_20261111_102005_short02 | True | 1 | 1 | 4.40 | 1.62 | 60 | 0.5 | moving |
@@ -65,6 +67,7 @@
 | wave_098fb7f91226 | False | 1 | 1 | 5.24 | 1.43 | 0 | 0.5 | moving |
 | wave_08faa5b58858 | True | 1 | 1 | 5.38 | 2.21 | 0 | 0.5 | moving |
 | tp_balance_20261111_102005_mode01 | True | 2 | 2 | 5.52 | 1.49 | 0 | 0;0.5 | moving;stationary |
+| tp_height_20261111_height_mida | False | 3 | 3 | 5.58 | 1.42 | 0 | 0.5 | moving |
 | wave_1451bcf5be51 | False | 1 | 1 | 5.77 | 6.38 | 0 | 0.5 | moving |
 | tp_pilot_20261102_151136_tp9_w2.8_d0 | True | 3 | 3 | 5.83 | 1.15 | 0 | 0.5;3;6 | moving |
 | wave_9189a1cbb3dc | False | 1 | 1 | 5.88 | 1.25 | 0 | 0.5 | moving |
@@ -141,11 +144,13 @@
 | tp_pilot_20261102_151136_tp9_w2.8_d180 | True | 3 | 3 | 7.43 | 1.28 | 180 | 0.5;3;6 | moving |
 | tp_long_20261102_155051_tp11_w2.8_seed101 | True | 1 | 1 | 7.47 | 1.10 | 0 | 0.5 | moving |
 | tp_long_20261102_155051_tp12_w2.8_seed101 | True | 1 | 1 | 7.53 | 1.03 | 0 | 0.5 | moving |
+| tp_height_20261111_height_longa | False | 3 | 3 | 7.60 | 1.01 | 0 | 0.5 | moving |
 | tp_balance_20261111_102005_longmore07 | True | 1 | 1 | 7.69 | 1.00 | 0 | 0.5 | moving |
 | tp_balance_20261111_102005_mode02 | True | 2 | 2 | 7.77 | 1.57 | 60 | 0;0.5 | moving;stationary |
 | wave_541e6696d002 | True | 1 | 1 | 7.86 | 0.77 | 0 | 0.5 | moving |
 | wave_795cf5275b6d | True | 1 | 1 | 7.88 | 1.33 | 0 | 0.5 | moving |
 | wave_1f7dd3c48ca4 | True | 1 | 1 | 7.94 | 2.04 | 0 | 0.5 | moving |
+| tp_height_20261111_height_longb | False | 3 | 3 | 8.07 | 1.26 | 60 | 0.5 | moving |
 | tp_balance_20261111_102005_longmore02 | True | 1 | 1 | 8.12 | 1.25 | 60 | 0.5 | moving |
 | wave_47fbbf226572 | True | 1 | 1 | 8.30 | 1.95 | -60 | 0.5 | moving |
 | wave_cbe0b3a00bbf | True | 1 | 1 | 8.30 | 0.73 | -60 | 0.5 | moving |
@@ -156,6 +161,7 @@
 | wave_91d0138cab3b | True | 1 | 1 | 8.96 | 1.91 | 60 | 0.5 | moving |
 | tp_balance_20261111_102005_longmore04 | True | 1 | 1 | 9.06 | 0.93 | 0 | 0.5 | moving |
 | tp_long2_20261102_160643_tp11_w2.8_seed606 | True | 1 | 1 | 9.07 | 1.41 | 0 | 0.5 | moving |
+| tp_height_20261111_height_longc | False | 3 | 3 | 9.61 | 1.10 | 60 | 0.5 | moving |
 | tp_balance_20261111_102005_longmore05 | True | 1 | 1 | 9.62 | 1.09 | 60 | 0.5 | moving |
 | tp_long2_20261102_160643_tp11_w2.8_seed303 | True | 1 | 1 | 9.65 | 1.16 | 0 | 0.5 | moving |
 | tp_balance_20261111_102005_longmore08 | False | 1 | 1 | 10.53 | 1.40 | 60 | 0.5 | moving |
@@ -170,6 +176,7 @@
 
 ## 阻塞项与下一步
 
+- 存在同一波浪组内相机/观测配置不一致，禁止直接合并训练。
 - 没有实测 Hs < 0.5 m 的独立组，目标 Hs 下界覆盖不足。
 
 ## 文件
