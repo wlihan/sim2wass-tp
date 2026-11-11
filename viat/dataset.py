@@ -15,7 +15,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 from dataclasses import dataclass, field
@@ -28,6 +27,7 @@ from torch.utils.data import Dataset
 
 from . import labeling
 from .config import ViAtConfig
+from .grouping import stable_group_id
 
 
 @dataclass
@@ -200,21 +200,8 @@ def _load_frames(cam_dir: Path, image_size: int, fit: str, crop_bottom: float = 
 
 
 def _stable_group_id(params: dict, name: str) -> str:
-    explicit = str(params.get("SIM2WASS_GROUP_ID", "")).strip()
-    if explicit:
-        return explicit
-    # 船速和观测方向属于同一条波浪的观测条件，不进入分组键，
-    # 避免相近纹理被拆到训练和测试两侧。
-    keys = (
-        "SIM2WASS_TP", "SIM2WASS_WIND_SPEED", "SIM2WASS_SPECTRUM_SIGMA",
-        "SIM2WASS_WAVE_WEIGHT", "SIM2WASS_NORM_STRENGTH", "SIM2WASS_NORM_SCALE",
-        "SIM2WASS_SEED",
-    )
-    payload = {k: str(params[k]) for k in keys if params.get(k) not in (None, "")}
-    if not payload:
-        return name
-    raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return "wave_" + hashlib.sha1(raw).hexdigest()[:12]
+    """Backward-compatible alias used by existing analysis scripts."""
+    return stable_group_id(params, name) or name
 
 
 def _float_param(params: dict, key: str, default: float = float("nan")) -> float:
@@ -322,7 +309,7 @@ def load_run(run_dir: str | Path, cfg: ViAtConfig) -> RunData:
     # ---- 波向真值：直接取仿真设定值（方案 A）----
     tgt_dir_deg = float(params.get("SIM2WASS_WIND_DIR", 0.0))
     detail["direction_source"] = "simulation WIND_DIR (world frame, propagation)"
-    sea_state_group_id = _stable_group_id(params, name)
+    sea_state_group_id = stable_group_id(params, name) or name
     detail["sea_state_group_id"] = sea_state_group_id
     detail["commanded_speed_mps"] = _float_param(params, "SIM2WASS_SPEED")
     detail["wave_direction_deg"] = tgt_dir_deg
@@ -341,6 +328,10 @@ def load_run(run_dir: str | Path, cfg: ViAtConfig) -> RunData:
         tgt_tp = float(ov.get("tp_s", tgt_tp))
         tgt_dir_deg = float(ov.get("direction_deg", tgt_dir_deg))
         detail["label_source"] = "truth/labels.json (reference sea state)"
+        label_group = str(ov.get("sea_state_group_id", "")).strip()
+        if label_group:
+            sea_state_group_id = label_group
+            detail["sea_state_group_id"] = sea_state_group_id
     else:
         # 首次计算后缓存，避免每次训练都重跑阵列谱估计
         labels_path.parent.mkdir(parents=True, exist_ok=True)

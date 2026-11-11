@@ -78,7 +78,9 @@ def main(argv=None) -> int:
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else ["name"])
+        writer = csv.DictWriter(
+            fh, fieldnames=list(rows[0]) if rows else ["name"],
+            lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"登记 {len(rows)} 个 run -> {json_path} / {csv_path}")
