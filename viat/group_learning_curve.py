@@ -20,6 +20,7 @@ from . import metrics as M
 from .config import ViAtConfig
 from .dataset import load_runs
 from .dispersion_features import load_or_build_dispersion
+from .local_dispersion_features import load_or_build_local_dispersion
 from .scale_features import load_or_build_scale
 from .temporal_features import load_or_build
 
@@ -347,7 +348,8 @@ def _extract_features(runs, cfg, feature_set: str):
     for index, run in enumerate(runs, start=1):
         parts = []
         if feature_set in ("temporal", "temporal+scale",
-                           "temporal+dispersion", "temporal+scale+dispersion"):
+                           "temporal+dispersion", "temporal+scale+dispersion",
+                           "temporal+local_dispersion"):
             parts.append(load_or_build(
                 run.path,
                 run.frames,
@@ -371,6 +373,15 @@ def _extract_features(runs, cfg, feature_set: str):
         if feature_set in ("dispersion", "temporal+dispersion",
                            "temporal+scale+dispersion"):
             parts.append(load_or_build_dispersion(
+                run,
+                cfg.image_size,
+                cfg.sequence_length,
+                cfg.stride,
+                cfg.fit,
+                cfg.cache_dir,
+            ))
+        if feature_set in ("local_dispersion", "temporal+local_dispersion"):
+            parts.append(load_or_build_local_dispersion(
                 run,
                 cfg.image_size,
                 cfg.sequence_length,
@@ -432,7 +443,9 @@ def main(argv=None) -> int:
         "--feature-set",
         choices=[
             "temporal", "scale", "dispersion",
+            "local_dispersion",
             "temporal+scale", "temporal+dispersion",
+            "temporal+local_dispersion",
             "temporal+scale+dispersion",
         ],
         default="temporal",

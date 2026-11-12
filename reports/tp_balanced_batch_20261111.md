@@ -185,6 +185,17 @@ Tp 分箱逆频率加权 ridge 在相同 108 组评测上 MAE 从 0.530 s 退化
 直接融合无增益。三维谱主峰仍由中短波纹理主导，后续需要带波数先验、局部相位
 跟踪或更高信噪比的空间采样，而不是直接追加全局主峰特征。
 
+进一步实现了局部相位跟踪：先从平均二维谱选 32 个空间波数候选，再跟踪每个候选
+复数系数的相位斜率，并用船速和深水色散关系评分。
+
+| 特征 | MAE | MAPE | Bias |
+|---|---:|---:|---:|
+| temporal | **0.648 s** | 11.9% | +0.000 s |
+| temporal+local dispersion | 0.651 s | 12.1% | +0.043 s |
+
+局部跟踪较全局三维谱从 0.658 s 改善到 0.651 s，但仍未超过纯 temporal。
+这说明主峰选择不是唯一问题，当前相机可见尺度下的真实波数信噪比不足。
+
 ## 11. 当前结论
 
 数据量不足不再是唯一解释。当前主要问题是 temporal spectral ridge 对周期动态
@@ -210,4 +221,5 @@ Tp 分箱逆频率加权 ridge 在相同 108 组评测上 MAE 从 0.530 s 退化
 - `reports/tp_group_window60_20261111.csv`
 - `reports/tp_group_temporal_scale_v2_20261111.csv`
 - `reports/tp_group_dispersion_20261111.csv`
+- `reports/tp_group_local_dispersion_20261112.csv`
 - `scripts/sweep_tp_balanced.sh`
