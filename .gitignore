@@ -1,0 +1,85 @@
+# ---- Unity 生成物 ----
+sim/[Ll]ibrary/
+sim/[Tt]emp/
+sim/[Oo]bj/
+sim/[Bb]uild/
+sim/[Bb]uilds/
+sim/[Ll]ogs/
+sim/[Uu]ser[Ss]ettings/
+sim/[Mm]emoryCaptures/
+sim/[Rr]ecordings/
+sim/[Cc]rashlytics/
+
+# ---- Unity 项目文件 ----
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# ---- 数据集（体积大，不进版本控制）----
+datasets/*
+!datasets/.gitkeep
+
+# ---- 运行日志与抓图 ----
+logs/
+
+# ---- 上游大体积资源（只保留代码参考价值）----
+thirdparty/crest/img/
+thirdparty/crest/logo/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# ---- 编辑器 / 系统 ----
+.vscode/settings.json
+*~
+.DS_Store
+
+# ---- 运行数据集 ----
+datasets/*/
+
+# ---- GUI 运行产物 ----
+runs/
+
+# ---- WASS 运行输出与重复工作副本 ----
+/wass_*/
+/sweep/
+
+# ---- stripwass 构建产物 ----
+stripwass/build/
+stripwass/install/
+
+# ---- 敏感性扫描输出 ----
+sweep/
+
+# ---- ViAt 复现（viat/）的训练产物 ----
+checkpoints/
+lightning_logs/
+experiments/*/logs.txt
+
+# ---- 上游重复副本和大体积参考资料 ----
+thirdparty/crest/
+thirdparty/wass_test/
+thirdparty/wass/doc/src/static/videos/
+*.blend
+*.zip
+
+# ---- Unity 崩溃转储 ----
+sim/*.blob

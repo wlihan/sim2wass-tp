@@ -1,0 +1,201 @@
+digraph WASS {
+  rankdir=TB;
+  bgcolor="white";
+  splines=spline;
+  nodesep=0.32;
+  ranksep=0.55;
+  fontname="Noto Sans CJK SC";
+  node [fontname="Noto Sans CJK SC", shape=box, style="rounded,filled",
+        penwidth=1.4, fontsize=12, margin="0.18,0.14"];
+  edge [fontname="Noto Sans CJK SC", color="#9aa5b1", penwidth=1.2,
+        arrowsize=0.6, fontsize=10];
+
+  root [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="center"><font point-size="19"><b>WASS 波浪立体重建</b></font></td></tr>
+      <tr><td align="center"><font point-size="11" color="#cfdcea">深色＝WASS 主线及本步做法　彩色＝可替代方法</font></td></tr>
+      <tr><td align="center"><font point-size="11" color="#cfdcea">逐帧 7 步 · 单帧约 3.0 s · 占比为实测</font></td></tr>
+     </table>>, shape=ellipse, fillcolor="#1f3b57", color="#1f3b57",
+     fontcolor="white", penwidth=0, margin="0.34,0.24", group="spine"];
+
+  S1 [group="spine", label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>① 图像预处理</b></td></tr>
+      <tr><td align="left"><font color="#8fd6a8"><b>8%</b></font> · 0.25 s</td></tr>
+      <tr><td align="left"><font color="#ffd98a">做法</font>　去马赛克 · CLAHE（默认关）</td></tr>
+      <tr><td align="left">　　　Brown-Conrady 去畸变</td></tr>
+     </table>>, fillcolor="#1f3b57", color="#1f3b57", fontcolor="white"];
+
+  S2 [group="spine", label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>② 极线校正</b></td></tr>
+      <tr><td align="left"><font color="#9fd0ff"><b>&lt;1%</b></font> · 0.01 s</td></tr>
+      <tr><td align="left"><font color="#ffd98a">做法</font>　自定义单应 + 单纯形优化</td></tr>
+      <tr><td align="left">　　　（未用 Bouguet）</td></tr>
+     </table>>, fillcolor="#1f3b57", color="#1f3b57", fontcolor="white"];
+
+  S3 [group="spine", label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>③ 稠密匹配</b></td></tr>
+      <tr><td align="left"><font color="#ffd98a"><b>5%</b></font> · 0.14 s</td></tr>
+      <tr><td align="left"><font point-size="10" color="#c2d4e6">原版 45%</font></td></tr>
+      <tr><td align="left"><font color="#ffd98a">做法</font>　OpenCV SGBM 半全局匹配</td></tr>
+      <tr><td align="left">　　　膨胀→腐蚀→中值→连通域</td></tr>
+     </table>>, fillcolor="#1f3b57", color="#1f3b57", fontcolor="white"];
+
+  S4 [group="spine", label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>④ 三角化</b></td></tr>
+      <tr><td align="left"><font color="#ffb27a"><b>17%</b></font> · 0.51 s</td></tr>
+      <tr><td align="left"><font color="#ffd98a">做法</font>　线性最小二乘三角化</td></tr>
+      <tr><td align="left">　　　Hartley-Sturm 形式 · LU 求解</td></tr>
+     </table>>, fillcolor="#1f3b57", color="#1f3b57", fontcolor="white"];
+
+  S5 [group="spine", label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>⑤ 海平面拟合与点云清理</b></td></tr>
+      <tr><td align="left"><font color="#ff8f8f"><b>35%</b></font> · 1.06 s</td></tr>
+      <tr><td align="left"><font color="#ffd98a">做法</font>　加权最小二乘 + RANSAC 平面</td></tr>
+      <tr><td align="left">　　　平面外裁剪 · Z 间隙连通域</td></tr>
+     </table>>, fillcolor="#1f3b57", color="#1f3b57", fontcolor="white"];
+
+  S6 [group="spine", label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>⑥ 网格化</b></td></tr>
+      <tr><td align="left"><font color="#ff8f8f"><b>32%</b></font> · 0.95 s</td></tr>
+      <tr><td align="left"><font color="#ffd98a">做法</font>　IDW（默认）· DCT · 变分细化</td></tr>
+      <tr><td align="left">　　　逐帧对齐海平面 → netCDF</td></tr>
+     </table>>, fillcolor="#1f3b57", color="#1f3b57", fontcolor="white"];
+
+  S7 [group="spine", label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>⑦ 波浪参数解算</b></td></tr>
+      <tr><td align="left"><font color="#9fd0ff"><b>&lt;1%</b></font></td></tr>
+      <tr><td align="left"><font color="#ffd98a">做法</font>　逐格点 Welch 功率谱 + 谱矩</td></tr>
+      <tr><td align="left">　　　Hm0 = 4√m0</td></tr>
+     </table>>, fillcolor="#1f3b57", color="#1f3b57", fontcolor="white"];
+
+  A1 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>去畸变模型</b></td></tr>
+      <tr><td align="left">有理多项式 · 鱼眼 OCamCalib · 自标定</td></tr>
+     </table>>, fillcolor="#e8f6ee", color="#2e7d4f"];
+  A2 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>对比度增强</b></td></tr>
+      <tr><td align="left">Retinex · 直方图均衡 · 耀斑抑制</td></tr>
+     </table>>, fillcolor="#e8f6ee", color="#2e7d4f"];
+  A3 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>去马赛克</b></td></tr>
+      <tr><td align="left">AHD · AMaZE · 梯度校正线性</td></tr>
+     </table>>, fillcolor="#e8f6ee", color="#2e7d4f"];
+
+  B1 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>解析校正法</b></td></tr>
+      <tr><td align="left">Bouguet · Fusiello · Hartley · Loop-Zhang</td></tr>
+     </table>>, fillcolor="#e6f1fb", color="#2f6fb0"];
+  B2 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>其他思路</b></td></tr>
+      <tr><td align="left">不校正直接匹配 · 球面极线校正</td></tr>
+     </table>>, fillcolor="#e6f1fb", color="#2f6fb0"];
+  SKIP [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>稀疏匹配与自标定</b></td></tr>
+      <tr><td align="left"><font color="#777777">标准流程含此步 · 本项目跳过（外参已知）</font></td></tr>
+      <tr><td align="left"><font color="#555555">做法</font>　OpenSURF 特征 + 博弈论匹配 + SBA 平差</td></tr>
+      <tr><td align="left">替代特征 SIFT · KAZE · AKAZE · SuperPoint</td></tr>
+      <tr><td align="left">替代匹配 NNDR · GMS · SuperGlue · LoFTR</td></tr>
+      <tr><td align="left">替代平差 Ceres · g2o · GTSAM · COLMAP</td></tr>
+     </table>>, fillcolor="#f4f4f4", color="#aaaaaa", fontcolor="#444444"];
+
+  C1 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>半全局变体</b></td></tr>
+      <tr><td align="left">MGM · tSGM · rSGM</td></tr>
+     </table>>, fillcolor="#fff6e0", color="#d98c00"];
+  C2 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>经典稠密</b></td></tr>
+      <tr><td align="left">BM · ELAS · ADCensus</td></tr>
+      <tr><td align="left">PatchMatch · 图割 · 变分</td></tr>
+     </table>>, fillcolor="#fff6e0", color="#d98c00"];
+  C3 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>深度网络</b></td></tr>
+      <tr><td align="left">RAFT-Stereo · CREStereo</td></tr>
+      <tr><td align="left">FoundationStereo · Stereo Anywhere</td></tr>
+     </table>>, fillcolor="#fff6e0", color="#d98c00"];
+  C4 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>波浪专用</b></td></tr>
+      <tr><td align="left"><font color="#c0392b"><b>条带法（已采用）</b></font></td></tr>
+      <tr><td align="left">多尺度自适应匹配</td></tr>
+     </table>>, fillcolor="#ffeceb", color="#c0392b", penwidth=2.0];
+
+  D1 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>三角化方法</b></td></tr>
+      <tr><td align="left">中点法 · Hartley-Sturm 最优</td></tr>
+      <tr><td align="left">非线性 LM · 鲁棒核</td></tr>
+     </table>>, fillcolor="#f3e8f6", color="#7d4f9e"];
+
+  E1 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>平面拟合</b></td></tr>
+      <tr><td align="left">PCA · MSAC · MLESAC · Hough</td></tr>
+     </table>>, fillcolor="#fdeaea", color="#b23b3b"];
+  E2 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>离群剔除</b></td></tr>
+      <tr><td align="left">统计滤波 · 半径滤波</td></tr>
+      <tr><td align="left">体素下采样 · 法向聚类</td></tr>
+     </table>>, fillcolor="#fdeaea", color="#b23b3b"];
+  E3 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>平滑</b></td></tr>
+      <tr><td align="left">MLS · 引导滤波 · 总变差</td></tr>
+      <tr><td align="left"><font color="#c0392b">慎用：会吃掉短波</font></td></tr>
+     </table>>, fillcolor="#fdeaea", color="#b23b3b"];
+
+  F1 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>插值方法</b></td></tr>
+      <tr><td align="left">克里金 · 高斯过程 · RBF</td></tr>
+      <tr><td align="left">薄板样条 · B 样条 · MLS</td></tr>
+      <tr><td align="left">Poisson · 压缩感知</td></tr>
+     </table>>, fillcolor="#e0f5f5", color="#0f9b9b"];
+  F2 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>要注意</b></td></tr>
+      <tr><td align="left"><font color="#c0392b">全局低通会压低高波数</font></td></tr>
+      <tr><td align="left">直接影响波高与谱形</td></tr>
+     </table>>, fillcolor="#fff6e0", color="#d98c00"];
+
+  G1 [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>谱估计</b></td></tr>
+      <tr><td align="left">多窗谱 · 最大熵 · 参数化谱拟合</td></tr>
+      <tr><td align="left">时空 3D FFT + 色散壳滤波</td></tr>
+     </table>>, fillcolor="#e8f6ee", color="#2e7d4f"];
+
+  CONC [label=<<table border="0" cellborder="0" cellspacing="2" cellpadding="2">
+      <tr><td align="left"><b>耗时迁移</b></td></tr>
+      <tr><td align="left">匹配 45% → 5%</td></tr>
+      <tr><td align="left">瓶颈转向 ⑤ 平面拟合清理 + ⑥ 网格化</td></tr>
+     </table>>, fillcolor="#1f3b57", color="#1f3b57", fontcolor="white",
+     shape=ellipse, margin="0.28,0.20"];
+
+  root -> S1 [color="#1f3b57", penwidth=2.4];
+  S1 -> S2 -> S3 -> S4 -> S5 -> S6 -> S7 [color="#1f3b57", penwidth=2.4, weight=10];
+
+  {rank=same; S1; A1; A2; A3;}
+  {rank=same; S2; SKIP; B1; B2;}
+  {rank=same; S3; C1; C2; C3; C4;}
+  {rank=same; S4; D1;}
+  {rank=same; S5; E1; E2; E3;}
+  {rank=same; S6; F1; F2;}
+  {rank=same; S7; G1; CONC;}
+
+  S1 -> A1 [color="#2e7d4f", constraint=false];
+  S1 -> A2 [color="#2e7d4f", constraint=false];
+  S1 -> A3 [color="#2e7d4f", constraint=false];
+
+  S2 -> B1 [color="#2f6fb0", constraint=false];
+  S2 -> B2 [color="#2f6fb0", constraint=false];
+  S1 -> SKIP [style=dashed, color="#aaaaaa", constraint=false];
+
+  S3 -> C1 [color="#d98c00", constraint=false];
+  S3 -> C2 [color="#d98c00", constraint=false];
+  S3 -> C3 [color="#d98c00", constraint=false];
+  S3 -> C4 [color="#c0392b", penwidth=1.8, constraint=false];
+
+  S4 -> D1 [color="#7d4f9e", constraint=false];
+
+  S5 -> E1 [color="#b23b3b", constraint=false];
+  S5 -> E2 [color="#b23b3b", constraint=false];
+  S5 -> E3 [color="#b23b3b", constraint=false];
+  S5 -> CONC [style=dotted, color="#1f3b57", penwidth=1.4, constraint=false];
+
+  S6 -> F1 [color="#0f9b9b", constraint=false];
+  S6 -> F2 [color="#d98c00", constraint=false];
+
+  S7 -> G1 [color="#2e7d4f", constraint=false];
+}

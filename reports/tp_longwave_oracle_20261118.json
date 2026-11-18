@@ -1,0 +1,18 @@
+{
+  "group_count": 19,
+  "frequency_band_hz": [
+    0.08,
+    0.4
+  ],
+  "image_percentile_median": 0.4,
+  "image_contrast_median": -0.06761072096723095,
+  "image_percentile_ci_low": 0.3,
+  "image_percentile_ci_high": 0.5,
+  "heave_percentile_median": 0.95,
+  "heave_contrast_median": 0.7846527915999706,
+  "heave_percentile_ci_low": 0.9,
+  "heave_percentile_ci_high": 0.95,
+  "image_rule_supported": 0.0,
+  "heave_rule_supported": 1.0,
+  "verdict": "PLATFORM_SIGNAL_ONLY"
+}

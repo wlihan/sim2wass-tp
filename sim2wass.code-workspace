@@ -1,0 +1,68 @@
+{
+  "folders": [
+    {
+      "name": "sim2wass (仿真)",
+      "path": "/home/lyh/sim2wass"
+    },
+    {
+      "name": "gz_ws (Gazebo)",
+      "path": "/home/lyh/gz_ws"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/sim/Library": true,
+      "**/sim/Temp": true,
+      "**/sim/Logs": true,
+      "**/sim/obj": true,
+      "**/sim/Build": true,
+      "**/sim/Builds": true,
+      "**/sim/UserSettings": true,
+      "**/datasets": false,
+      "**/.git": true
+    },
+    "search.exclude": {
+      "**/sim/Library": true,
+      "**/sim/Temp": true,
+      "**/sim/Logs": true,
+      "**/thirdparty/crest/img": true,
+      "**/thirdparty/crest/logo": true,
+      "**/thirdparty/wass/ext": true,
+      "**/logs": true,
+      "**/build": true,
+      "**/install": true,
+      "**/*.png": true
+    },
+    "files.watcherExclude": {
+      "**/sim/Library/**": true,
+      "**/sim/Temp/**": true,
+      "**/sim/Logs/**": true,
+      "**/logs/**": true,
+      "**/build/**": true,
+      "**/install/**": true,
+      "**/thirdparty/**": true
+    },
+    "search.followSymlinks": false,
+    "git.detectSubmodules": false,
+    "files.trimTrailingWhitespace": true,
+    "editor.rulers": [
+      100
+    ],
+    "[csharp]": {
+      "editor.tabSize": 4,
+      "editor.insertSpaces": true
+    },
+    "[python]": {
+      "editor.tabSize": 4
+    },
+    "python.defaultInterpreterPath": "/home/lyh/miniconda3/envs/sim2wass/bin/python",
+    "ros.distro": "jazzy"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-dotnettools.csharp",
+      "ms-python.python",
+      "ms-vscode.cmake-tools"
+    ]
+  }
+}

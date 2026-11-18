@@ -1,0 +1,27 @@
+{
+  "verdict": "SPATIAL_OBSERVABILITY",
+  "long_tp_threshold_s": 7.5,
+  "aperture_below_half_wavelength_fraction": 1.0,
+  "median_cycles_in_30s": 3.500768898938248,
+  "spatial_rule_supported": 1.0,
+  "feature_distance_rule_supported": 0.0,
+  "motion_rule_supported": 0.0,
+  "sources": {
+    "development": {
+      "n": 10,
+      "mae": 1.4439765049263091,
+      "bias": -1.4439765049263091,
+      "underestimated_fraction": 1.0
+    },
+    "external_tpval20": {
+      "n": 9,
+      "mae": 1.9272450140265975,
+      "bias": -1.9272450140265975,
+      "underestimated_fraction": 1.0
+    }
+  },
+  "missing_aperture_groups": [],
+  "missing_matched_feature_groups": [
+    "tp_balance_20261111_102005_longmore05"
+  ]
+}

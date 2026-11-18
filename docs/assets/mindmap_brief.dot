@@ -1,0 +1,60 @@
+digraph Brief {
+  rankdir=LR;
+  bgcolor="white";
+  splines=spline;
+  nodesep=0.35;
+  ranksep=1.1;
+  fontname="Noto Sans CJK SC";
+  node [fontname="Noto Sans CJK SC", shape=box, style="rounded,filled",
+        penwidth=1.4, fontsize=13, margin="0.22,0.18"];
+  edge [fontname="Noto Sans CJK SC", color="#999999", penwidth=1.3,
+        arrowsize=0.7, fontsize=11];
+
+  root [label="动态平台\n波浪参数解算", shape=ellipse, style="filled",
+        fillcolor="#1f3b57", fontcolor="white", fontsize=24, penwidth=0,
+        margin="0.40,0.35"];
+
+  A [label=<<table border="0" cellborder="0" cellspacing="4" cellpadding="3">
+      <tr><td align="left"><b>① 时序法（现状）</b></td></tr>
+      <tr><td align="left">逐格点时序 ζ(t) → Welch 谱 S(f)</td></tr>
+      <tr><td align="left">谱矩 → Hs=4√m0、Tp、Tm01、Tz</td></tr>
+      <tr><td align="left"><font color="#c0392b">前提：平台静止</font></td></tr>
+     </table>>, fillcolor="#e8f6ee", color="#2e7d4f"];
+
+  B [label=<<table border="0" cellborder="0" cellspacing="4" cellpadding="3">
+      <tr><td align="left"><b>② 单帧法</b></td></tr>
+      <tr><td align="left">单帧 → 2D FFT → 波数谱 E(k)</td></tr>
+      <tr><td align="left">可得：Hs、主波长 λ、波数 k</td></tr>
+      <tr><td align="left">周期：靠色散 ω=√(gk) 推断</td></tr>
+      <tr><td align="left"><font color="#c0392b">不可得：波向(±180°)、Tm、方向谱</font></td></tr>
+      <tr><td align="left"><font color="#2e7d4f">优点：空间量免疫多普勒</font></td></tr>
+     </table>>, fillcolor="#e6f1fb", color="#2f6fb0"];
+
+  C [label=<<table border="0" cellborder="0" cellspacing="4" cellpadding="3">
+      <tr><td align="left"><b>③ 核心缺陷</b></td></tr>
+      <tr><td align="left"><font color="#b8860b">视场 &lt; 主导波长：L/λ = 30/44.4 = 0.69</font></td></tr>
+      <tr><td align="left"><font color="#b8860b">主波占不满一个谱 bin：kp/Δk = 0.68</font></td></tr>
+      <tr><td align="left">只能分辨短波：L ≳ 3λ → T ≲ 2.5 s</td></tr>
+      <tr><td align="left">波向 ±180° 歧义（需 ≥2 帧）</td></tr>
+      <tr><td align="left">视场开大 ⟂ 深度精度 ΔZ=Z²/(fB)·Δd</td></tr>
+      <tr><td align="left">10 s 滑窗 N_eff ≈ 0.9，补救有限</td></tr>
+     </table>>, fillcolor="#fff6e0", color="#d98c00"];
+
+  D [label=<<table border="0" cellborder="0" cellspacing="4" cellpadding="3">
+      <tr><td align="left"><b>④ 结论与路线</b></td></tr>
+      <tr><td align="left">充分性判据：L/λ ≥ 3</td></tr>
+      <tr><td align="left">单帧：短波参数 + 多普勒交叉校验</td></tr>
+      <tr><td align="left">主波：滑窗时空 (k,ω) + 色散约束</td></tr>
+      <tr><td align="left">谱域合并，而非参数域平均</td></tr>
+      <tr><td align="left">输出时声明可分辨波段</td></tr>
+     </table>>, fillcolor="#e0f5f5", color="#0f9b9b"];
+
+  root -> A [color="#2e7d4f", penwidth=2.2];
+  root -> B [color="#2f6fb0", penwidth=2.2];
+  root -> C [color="#d98c00", penwidth=2.2];
+  root -> D [color="#0f9b9b", penwidth=2.2];
+
+  A -> B [label="平台运动\n打破前提", color="#2f6fb0", style=dashed, fontcolor="#2f6fb0", constraint=false];
+  B -> C [label="存在硬约束", color="#d98c00", style=dashed, fontcolor="#d98c00", constraint=false];
+  C -> D [label="据此定路线", color="#0f9b9b", style=dashed, fontcolor="#0f9b9b", constraint=false];
+}

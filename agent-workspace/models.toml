@@ -1,0 +1,29 @@
+# Workflow defaults. Record actual values in state.md after every spawn.
+
+[main]
+model = "inherit"
+reasoning_effort = "high"
+critical_reasoning_effort = "max"
+
+[planner]
+model = "deepseek-v4-pro"
+reasoning_effort = "max"
+
+[reviewer]
+model = "deepseek-v4-pro"
+reasoning_effort = "max"
+
+[fallback]
+model = "inherit"
+main_reasoning_effort = "high"
+planner_reasoning_effort = "max"
+reviewer_reasoning_effort = "max"
+record_actual_configuration = true
+
+[timeouts]
+poll_interval_seconds = 60
+completion_wait_seconds = 120
+stale_heartbeat_seconds = 180
+planner_hard_limit_seconds = 600
+reviewer_hard_limit_seconds = 900
+reviewer_timeout_retries = 1

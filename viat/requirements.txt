@@ -1,0 +1,39 @@
+# ViAt 复现的额外依赖。sim2wass 环境里已经有 torch / numpy / scipy / opencv / pandas。
+#
+#
+# ============================================================================
+#  安装 torch：两种情形
+# ============================================================================
+#
+# 【A】CPU 版（本仓库早期用的）
+#     PyPI 上的 torchvision wheel 是 CUDA 构建，配 torch 2.14.0+cpu 会直接报
+#       RuntimeError: operator torchvision::nms does not exist
+#     （_C 扩展依赖 libtorch_cuda.so / libcudart.so.13，CPU 版 torch 没有）。
+#     必须从 CPU 索引装：
+#       pip install --force-reinstall --no-deps \
+#           --index-url https://download.pytorch.org/whl/cpu "torchvision==0.29.0"
+#
+# 【B】CUDA 版（本机 2026-10-14 实际采用，RTX 4080 SUPER）
+#     本网络**访问不到** PyTorch 官方 CDN（download-r2.pytorch.org 不可达），
+#     且 pip 解析国内 PyPI 镜像很慢。走通的命令是「本地 wheel + 清华 PyPI + 禁缓存」：
+#
+#       # 1) 直接从阿里云镜像把两个大 wheel 拉下来（直链，约 6 MB/s）
+#       mkdir -p "/media/lyh/新加卷/pytorch-wheels" && cd "$_"
+#       curl -L -C - -O "https://mirrors.aliyun.com/pytorch-wheels/cu126/torch-2.14.0%2Bcu126-cp311-cp311-manylinux_2_28_x86_64.whl"
+#       curl -L -C - -O "https://mirrors.aliyun.com/pytorch-wheels/cu126/torchvision-0.29.0%2Bcu126-cp311-cp311-manylinux_2_28_x86_64.whl"
+#
+#       # 2) 用清华 PyPI 解析 CUDA 依赖（cudnn/nccl/triton/cuda-toolkit…约 18 个包）
+#       pip install --no-cache-dir \
+#           --find-links "/media/lyh/新加卷/pytorch-wheels" \
+#           --index-url https://pypi.tuna.tsinghua.edu.cn/simple \
+#           "torch==2.14.0+cu126" "torchvision==0.29.0+cu126"
+#
+#     注意：--no-cache-dir 很关键。把 pip 缓存放在 NTFS 盘上会因为大量小文件写入
+#     而极慢（实测 17 分钟还没开始下载）。
+#     版本对应：torchvision 0.29.0 ↔ torch 2.14.0；驱动 550.120 经 CUDA 12.x
+#     次版本兼容可以直接跑 cu126。
+
+torchvision==0.29.0        # 官方 ResNet-18 + ImageNet 预训练权重（务必用 CPU 索引装）
+pytorch-lightning>=2.6     # 训练循环 / K 折 / checkpoint / 早停
+torchmetrics>=1.9          # 指标（可选）
+wavespectra>=4.9           # 海浪谱分析（可选，用于 Stage II 谱矩法交叉验证）
