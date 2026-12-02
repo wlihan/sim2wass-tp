@@ -1,0 +1,27 @@
+{
+  "batch": "reports",
+  "core_groups": 1,
+  "long_groups": 0,
+  "lambda": 30.0,
+  "visual_overall_mae": 0.8921948964606532,
+  "visual_long_mae": NaN,
+  "true_fusion_overall_mae": 0.4058314387442854,
+  "true_fusion_long_mae": NaN,
+  "integrated_overall_mae": 0.10800623633379036,
+  "integrated_long_mae": NaN,
+  "acc_overall_mae": 0.130474344148511,
+  "acc_long_mae": NaN,
+  "combined_overall_mae": 0.2503799717432349,
+  "combined_long_mae": NaN,
+  "persistence_overall_mae": 2.9640863796408947,
+  "persistence_long_mae": NaN,
+  "verdict": "HYBRID_BLIND_NOT_SUPPORTED",
+  "checks": {
+    "combined_beats_visual_overall": true,
+    "combined_beats_visual_long": false,
+    "combined_beats_persistence_overall": true,
+    "combined_beats_persistence_long": false,
+    "within_true_upper_overall": true,
+    "within_true_upper_long": false
+  }
+}

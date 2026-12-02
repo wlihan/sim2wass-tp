@@ -1,0 +1,8 @@
+{
+  "core_groups": 17,
+  "long_groups": 7,
+  "long_half_wavelength_reached": 0,
+  "median_aperture_over_half_wavelength": 0.30105324597421207,
+  "min_cycles_in_30s": 3.351718816780209,
+  "verdict": "GEOMETRY_LIMITED"
+}

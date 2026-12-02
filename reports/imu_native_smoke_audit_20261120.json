@@ -1,0 +1,18 @@
+{
+  "native": true,
+  "sample_count": 60,
+  "median_dt_s": 0.5,
+  "expected_dt_s": 0.5,
+  "accelerometer_norm_median_mps2": 9.878327356725308,
+  "gyroscope_norm_median_radps": 0.5017766996252726,
+  "accelerometer_axis_correlation": [
+    0.9666385012227652,
+    0.7561111752631801,
+    0.9922339476636665
+  ],
+  "gyroscope_axis_correlation": [
+    0.24074015572035712,
+    -0.00334443584592151,
+    -0.0243785481003351
+  ]
+}

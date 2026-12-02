@@ -7,7 +7,8 @@
 输入（由 Unity 的 StereoRecorder 写出）：
     manifest.json            运行级元数据（内参、基线、帧率等）
     input/cam0|cam1/*.png    双目图像
-    metadata/poses.json      每帧相机位姿与船体姿态
+    metadata/poses.json      每帧相机位姿、船体姿态与同步机体系 IMU
+    metadata/imu.json        约 50 Hz 物理步机体系比力和角速度（可选）
     truth/Z_meters.bin       真值波面立方体 (count, Ny, Nx) float32 米
     truth/grid.json          真值网格定义
 

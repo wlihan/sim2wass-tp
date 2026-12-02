@@ -1,0 +1,42 @@
+{
+  "core_groups": 17,
+  "long_groups": 7,
+  "lambda": 30.0,
+  "visual_overall_mae": 1.0243090301463478,
+  "visual_long_mae": 1.409227591841012,
+  "longwave24_overall_mae": 1.5021113538812987,
+  "longwave24_long_mae": 2.160360510350582,
+  "visual+longwave24_overall_mae": 1.014446732490492,
+  "visual+longwave24_long_mae": 1.3700514065679121,
+  "persistence_overall_mae": 1.1002059742629882,
+  "persistence_long_mae": 0.9818602227212528,
+  "overall_gain_s": 0.009862297655855778,
+  "long_gain_s": 0.03917618527309985,
+  "overall_bootstrap": {
+    "n_groups": 17,
+    "mean_reference_minus_candidate": 0.009862297655855948,
+    "ci_low": -0.05941395045236109,
+    "ci_high": 0.07664221868012637,
+    "candidate_wins": 11
+  },
+  "long_bootstrap": {
+    "n_groups": 7,
+    "mean_reference_minus_candidate": 0.03917618527309991,
+    "ci_low": -0.05285248480432868,
+    "ci_high": 0.115735596307822,
+    "candidate_wins": 5
+  },
+  "verdict": "LONGWAVE_BLIND_NOT_SUPPORTED",
+  "checks": {
+    "enough_core_groups": true,
+    "enough_long_groups": true,
+    "fusion_beats_visual_overall": true,
+    "fusion_beats_visual_long": true,
+    "overall_gain_at_least_threshold": false,
+    "long_gain_at_least_threshold": false,
+    "fusion_beats_persistence_overall": true,
+    "fusion_beats_persistence_long": false,
+    "overall_bootstrap_noninferior": false,
+    "long_bootstrap_positive": false
+  }
+}

@@ -1,9 +1,14 @@
-// 船体姿态记录
+// 船体姿态与机体系 IMU 记录
 //
 // 论文 B 记录的是"每帧图像 + 同步的船舶姿态欧拉角三元组"。这里做得更稳一点：
 //   原始数据  = 世界坐标下的位置与四元数（无歧义，永远可重算）
 //   派生数据  = 偏航/纵摇/横摇三元组（便于直接使用）
 // 这样即便以后发现欧拉角约定需要调整，也不必重跑仿真。
+//
+// IMU 由船体 Rigidbody 在每个物理步导出：
+//   加速度 = 机体系比力（静止时包含向上约 9.81 m/s² 的反作用力）
+//   角速度 = 机体系刚体角速度
+// 逐帧姿态仍同步写入 poses.json；高频原始样本单独写入 metadata/imu.json。
 //
 // 角度约定（Unity 口径，已在字段注释中写明）：
 //   yawDeg   绕世界 Y 轴，0 = 世界 +Z 方向，俯视时顺时针为正
@@ -24,8 +29,14 @@ namespace Sim2Wass
         [Tooltip("被记录的船体。留空则记录自身。")]
         public Transform Subject;
 
+        [Tooltip("船体刚体。留空则自动从 Subject 获取，用于原生 IMU 加速度/角速度")]
+        public Rigidbody Body;
+
         [Tooltip("是否每帧自动记录")]
         public bool LogEveryFrame = true;
+
+        [Tooltip("是否在 FixedUpdate 记录高频机体系 IMU")]
+        public bool LogImu = true;
 
         [Tooltip("预分配容量，避免运行时扩容")]
         public int Capacity = 200000;
@@ -40,6 +51,18 @@ namespace Sim2Wass
             public float yawDeg, pitchDeg, rollDeg;
             public float fx, fy, fz; // 船头方向（世界）
             public float ux, uy, uz; // 船体上方向（世界）
+            // 机体系传感器量：比力（m/s²）和角速度（rad/s）
+            public float ax, ay, az, gx, gy, gz;
+        }
+
+        [Serializable]
+        public class ImuSample
+        {
+            public float t;
+            public float ax, ay, az;
+            public float gx, gy, gz;
+            // 首个物理步还没有速度差分，此时角速度有效、加速度无效。
+            public bool acceleration_valid;
         }
 
         [Serializable]
@@ -50,16 +73,35 @@ namespace Sim2Wass
             public List<AttitudeSample> samples = new List<AttitudeSample>();
         }
 
+        [Serializable]
+        class ImuSampleList
+        {
+            public string frame;
+            public float sample_rate_hz;
+            public int count;
+            public List<ImuSample> samples = new List<ImuSample>();
+        }
+
         readonly List<AttitudeSample> _samples = new List<AttitudeSample>();
+        readonly List<ImuSample> _imuSamples = new List<ImuSample>();
+        bool _hasLastVelocity;
+        float _lastSampleTime;
+        Vector3 _lastVelocity;
+        bool _hasLastImuVelocity;
+        float _lastImuTime;
+        Vector3 _lastImuVelocity;
 
         public IReadOnlyList<AttitudeSample> Samples => _samples;
+        public IReadOnlyList<ImuSample> ImuSamples => _imuSamples;
         public int Count => _samples.Count;
+        public float ImuSampleRateHz => 1f / Mathf.Max(Time.fixedDeltaTime, 1e-6f);
 
         Transform Target => Subject != null ? Subject : transform;
 
         void Awake()
         {
             if (Capacity > 0) _samples.Capacity = Capacity;
+            if (Body == null) Body = Target.GetComponent<Rigidbody>();
         }
 
         void LateUpdate()
@@ -67,7 +109,18 @@ namespace Sim2Wass
             if (LogEveryFrame) Record();
         }
 
-        public void Clear() => _samples.Clear();
+        void FixedUpdate()
+        {
+            if (LogImu) RecordImu();
+        }
+
+        public void Clear()
+        {
+            _samples.Clear();
+            _imuSamples.Clear();
+            _hasLastVelocity = false;
+            _hasLastImuVelocity = false;
+        }
 
         public AttitudeSample Record()
         {
@@ -96,8 +149,62 @@ namespace Sim2Wass
             s.fx = f.x; s.fy = f.y; s.fz = f.z;
             s.ux = u.x; s.uy = u.y; s.uz = u.z;
 
+            if (Body != null)
+            {
+                var dt = Time.time - _lastSampleTime;
+                if (_hasLastVelocity && dt > 1e-6f)
+                {
+                    // Unity accelerometer convention: proper acceleration,
+                    // including the upward reaction to gravity when static.
+                    var worldAccel = (Body.velocity - _lastVelocity) / dt;
+                    var specificForceWorld = worldAccel - Physics.gravity;
+                    var specificForceBody = tr.InverseTransformDirection(
+                        specificForceWorld);
+                    var angularVelocityBody = tr.InverseTransformDirection(
+                        Body.angularVelocity);
+                    s.ax = specificForceBody.x;
+                    s.ay = specificForceBody.y;
+                    s.az = specificForceBody.z;
+                    s.gx = angularVelocityBody.x;
+                    s.gy = angularVelocityBody.y;
+                    s.gz = angularVelocityBody.z;
+                }
+                _lastVelocity = Body.velocity;
+                _lastSampleTime = Time.time;
+                _hasLastVelocity = true;
+            }
+
             _samples.Add(s);
             return s;
+        }
+
+        void RecordImu()
+        {
+            if (Body == null) return;
+            var tr = Target;
+            var now = Time.fixedTime;
+            var s = new ImuSample { t = now };
+            var angularVelocityBody = tr.InverseTransformDirection(
+                Body.angularVelocity);
+            s.gx = angularVelocityBody.x;
+            s.gy = angularVelocityBody.y;
+            s.gz = angularVelocityBody.z;
+            var dt = now - _lastImuTime;
+            if (_hasLastImuVelocity && dt > 1e-6f)
+            {
+                var worldAccel = (Body.velocity - _lastImuVelocity) / dt;
+                var specificForceWorld = worldAccel - Physics.gravity;
+                var specificForceBody = tr.InverseTransformDirection(
+                    specificForceWorld);
+                s.ax = specificForceBody.x;
+                s.ay = specificForceBody.y;
+                s.az = specificForceBody.z;
+                s.acceleration_valid = true;
+            }
+            _lastImuVelocity = Body.velocity;
+            _lastImuTime = now;
+            _hasLastImuVelocity = true;
+            _imuSamples.Add(s);
         }
 
         /// <summary>
@@ -133,7 +240,28 @@ namespace Sim2Wass
             var dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 
-            File.WriteAllText(path, JsonUtility.ToJson(payload, true), Encoding.UTF8);
+            File.WriteAllText(
+                path,
+                JsonUtility.ToJson(payload, true),
+                new UTF8Encoding(false));
+            return true;
+        }
+
+        public bool WriteImuJson(string path)
+        {
+            var payload = new ImuSampleList
+            {
+                frame = Target.name,
+                sample_rate_hz = ImuSampleRateHz,
+                count = _imuSamples.Count,
+                samples = new List<ImuSample>(_imuSamples),
+            };
+            var dir = Path.GetDirectoryName(path);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            File.WriteAllText(
+                path,
+                JsonUtility.ToJson(payload, true),
+                new UTF8Encoding(false));
             return true;
         }
     }

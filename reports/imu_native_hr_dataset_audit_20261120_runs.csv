@@ -1,0 +1,2 @@
+name,path,available,status,group_id,original_group_id,errors,warnings,platform_mode,tp_s,hs_m,wave_dir_deg,speed_mps,seed,dt_s,frames_cam0,frames_manifest,image_bytes,config_fingerprint,label_source,label_cycles,label_reestimated,label_delta_s,manifest_sha256,buoy_sha256
+imu_native_hr_smoke_v2_20261120,/media/lyh/新加卷/sim2wass_datasets/imu_native_hr_smoke_v2_20261120,True,usable,imu_native_hr_smoke_v2,imu_native_hr_smoke_v2,,smoke_run,moving,6.0,1.768032540505954,0.0,0.5,7777,0.5,60,60,208761031,a4b05edda424,full spectrum (truth/stats.json),5.0,False,nan,,

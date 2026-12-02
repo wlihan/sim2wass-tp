@@ -1,0 +1,6 @@
+{
+  "run_count": 9,
+  "max_aperture_over_half_wavelength": 2.5213044741449053,
+  "half_wavelength_reached": 9,
+  "verdict": "CANDIDATE_REACHES_HALF_WAVELENGTH"
+}

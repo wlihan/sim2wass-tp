@@ -1,0 +1,25 @@
+{
+  "verdict": "IMU_ROBUST",
+  "typical_condition_passed": true,
+  "severe_condition_passed": true,
+  "conditions": [
+    "clean",
+    "noise_0p01",
+    "noise_0p03",
+    "noise_0p05",
+    "gain_m5",
+    "gain_p5",
+    "gain_m10",
+    "gain_p10",
+    "latency_0p5",
+    "latency_1p0",
+    "dropout_5",
+    "dropout_10",
+    "drift_0p02",
+    "typical",
+    "severe"
+  ],
+  "clean_fusion_overall_mae": 0.7586734577758647,
+  "clean_fusion_long_mae": 1.119548578613516,
+  "corruption_seed": 20261118
+}

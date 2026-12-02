@@ -1,0 +1,12 @@
+{
+  "integrated_overall_mae": 0.8438347560595251,
+  "integrated_long_mae": 1.228048861966287,
+  "visual_overall_mae": 0.992629108590371,
+  "visual_long_mae": 1.5280236793349056,
+  "acc_overall_mae": 0.8271436918486375,
+  "acc_long_mae": 1.2284863739510061,
+  "combined_overall_mae": 0.8117352149689464,
+  "combined_long_mae": 1.1901645249442399,
+  "persistence_long_mae": 1.2120160055310183,
+  "verdict": "ACCEL_PLUS_INTEGRATION_SUPPORTED"
+}

@@ -1,0 +1,2 @@
+group_id,runs,usable_runs,tp_s,hs_m,directions,speeds,modes,configs,candidate
+imu_native_hr_smoke_v2,1,1,6.0,1.768032540505954,0,0.5,moving,a4b05edda424,True

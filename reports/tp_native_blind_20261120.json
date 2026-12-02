@@ -1,0 +1,29 @@
+{
+  "batch": "reports",
+  "core_groups": 16,
+  "long_groups": 6,
+  "lambda": 30.0,
+  "native_imu": true,
+  "imu_mode": "auto",
+  "visual_overall_mae": 1.1746902692265415,
+  "visual_long_mae": 1.9528654121561264,
+  "true_fusion_overall_mae": 0.9514951979548808,
+  "true_fusion_long_mae": 1.5059752720378252,
+  "integrated_overall_mae": 0.9856496513075479,
+  "integrated_long_mae": 1.636483424865295,
+  "acc_overall_mae": 0.9869466743423656,
+  "acc_long_mae": 1.6347457096753073,
+  "combined_overall_mae": 0.9824098928590971,
+  "combined_long_mae": 1.629534105020113,
+  "persistence_overall_mae": 1.5293673954493747,
+  "persistence_long_mae": 1.4894461702672366,
+  "verdict": "HYBRID_BLIND_PARTIAL",
+  "checks": {
+    "combined_beats_visual_overall": true,
+    "combined_beats_visual_long": true,
+    "combined_beats_persistence_overall": true,
+    "combined_beats_persistence_long": false,
+    "within_true_upper_overall": true,
+    "within_true_upper_long": true
+  }
+}

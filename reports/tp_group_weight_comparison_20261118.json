@@ -1,0 +1,26 @@
+{
+  "verdict": "EXTERNAL_ONLY",
+  "lambda": 30.0,
+  "expected_split_mean_mae": 0.6391932836271021,
+  "baseline_split_mean_mae": 0.6391933103691857,
+  "bootstrap": {
+    "n_groups": 18,
+    "mean_reference_minus_candidate": 0.031894594907095404,
+    "ci_low": -0.030564420273659156,
+    "ci_high": 0.09231956535276212,
+    "candidate_wins": 12
+  },
+  "mean_development_baseline_mae": 0.6391933103691857,
+  "mean_development_candidate_mae": 0.6466765473991714,
+  "development_gain_s": -0.0074832370299856565,
+  "worst_split_degradation_s": 0.026394827179441194,
+  "external_overall_gain_s": 0.03189459490709545,
+  "external_long_gain_s": 0.12484947559065529,
+  "external_hit_drop": 0.0,
+  "split_mae": {
+    "20261111": 0.6012323664718741,
+    "20261112": 0.6824600151837004,
+    "20261113": 0.7481712946353506,
+    "20261114": 0.5249095651858177
+  }
+}

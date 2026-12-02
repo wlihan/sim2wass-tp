@@ -1,0 +1,17 @@
+{
+  "verdict": "IMU_CHAIN_PARTIAL",
+  "overall_degradation_vs_true_heave_s": 0.08516129828366037,
+  "long_degradation_vs_true_heave_s": 0.10850028335277107,
+  "true_fusion_overall_mae": 0.7586734577758647,
+  "true_fusion_long_mae": 1.119548578613516,
+  "realistic_fusion_overall_mae": 0.8438347560595251,
+  "realistic_fusion_long_mae": 1.228048861966287,
+  "visual_overall_mae": 0.992629108590371,
+  "visual_long_mae": 1.5280236793349056,
+  "persistence_overall_mae": 1.395795934782981,
+  "persistence_long_mae": 1.2120160055310183,
+  "realistic_validation_median_waveform_correlation": 0.866649419118648,
+  "realistic_validation_median_std_ratio": 1.0242040360528994,
+  "realistic_validation_median_roll_rmse_rad": 0.016217831772581202,
+  "realistic_validation_median_pitch_rmse_rad": 0.013117975167424122
+}

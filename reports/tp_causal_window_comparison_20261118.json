@@ -1,0 +1,29 @@
+{
+  "verdict": "CAUSAL_25S_NOT_SUPPORTED",
+  "checks": {
+    "fusion_beats_visual_overall": true,
+    "fusion_beats_visual_long": true,
+    "fusion_vs_visual_ci_positive": true,
+    "overall_degradation_within_limit": true,
+    "long_degradation_within_limit": false,
+    "beats_persistence_overall": true,
+    "beats_persistence_long": false
+  },
+  "overall_degradation_25_vs_30_s": 0.057546550224047865,
+  "long_degradation_25_vs_30_s": 0.2506963318447981,
+  "reference_fusion_overall_mae": 0.7586734577758647,
+  "candidate_fusion_overall_mae": 0.8162200079999126,
+  "reference_fusion_long_mae": 1.119548578613516,
+  "candidate_fusion_long_mae": 1.370244910458314,
+  "candidate_visual_overall_mae": 1.1193575077093003,
+  "candidate_visual_long_mae": 1.7506801993090326,
+  "candidate_persistence_overall_mae": 1.395795934782981,
+  "candidate_persistence_long_mae": 1.2120160055310183,
+  "candidate_visual_bootstrap": {
+    "n_groups": 19,
+    "mean_reference_minus_candidate": 0.3031374997093878,
+    "ci_low": 0.18675863619724303,
+    "ci_high": 0.43339348218648144,
+    "candidate_wins": 16
+  }
+}

@@ -165,6 +165,7 @@ datasets/paperb_run_000/
 ├── input/cam0/00000000.png ...     左相机图像
 ├── input/cam1/00000000.png ...     右相机图像
 ├── metadata/poses.json             每帧相机位姿 + 船体姿态
+├── metadata/imu.json               约 50 Hz 机体系比力 + 角速度
 ├── manifest.json                   内参、基线、帧率、坐标系约定
 ├── truth/Z_meters.bin              真值波面立方体 (帧, Ny, Nx) float32
 ├── truth/grid.json                 真值网格定义
@@ -387,9 +388,11 @@ rollDeg  绕（偏航+纵摇后的）Z 轴，正值 = 船体顶部向左倾
 
 **用 `Time.captureFramerate` 固定时间步，绝不动 `Time.fixedDeltaTime`**。这是踩过大坑的：最初把 `fixedDeltaTime` 也设成采样周期 0.5 秒，结果船的位置直接飙到 1e15 量级——浮力本质是弹簧系统，0.5 秒的显式积分必然发散。正确做法是只设 `captureFramerate = N`，此时每帧 deltaTime = 1/N，Unity 会自动执行 `(1/N)/fixedDeltaTime` 次物理步，物理既稳定、采样又是固定步长。
 
-**每帧同时落盘左右图、相机位姿、船体姿态**，三者严格对应。位姿存在 `metadata/poses.json`，姿态也在同一份文件里（`boat_pose` 字段）。
+**每帧同时落盘左右图、相机位姿、船体姿态和 IMU 同步索引**。位姿与四元数存在
+`metadata/poses.json`；高频物理步 IMU 存在 `metadata/imu.json`，manifest 记录坐标与单位。
 
-**产出**：`input/cam0|cam1/*.png`、`metadata/poses.json`、`manifest.json`、`truth/Z_meters.bin`、`truth/grid.json`、`truth/buoy.json`。
+**产出**：`input/cam0|cam1/*.png`、`metadata/poses.json`、`metadata/imu.json`、
+`manifest.json`、`truth/Z_meters.bin`、`truth/grid.json`、`truth/buoy.json`。
 
 **你会在这里改什么**：改 `configs/sim.env` 里的 `FRAMES` / `DT` / `WARMUP` / `RUNNAME` / `WRITE_CAM1`。
 

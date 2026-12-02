@@ -1,0 +1,12 @@
+{
+  "development_groups": 68,
+  "blind_groups": 17,
+  "development_mean_gain_s": 0.023912175798907944,
+  "development_median_gain_s": 0.021811598336971993,
+  "development_win_rate": 0.6470588235294118,
+  "blind_mean_gain_s": 0.009862297655855948,
+  "blind_median_gain_s": 0.028225585903543404,
+  "blind_win_rate": 0.6470588235294118,
+  "blind_spearman_abs_error_tp": 0.4534313725490197,
+  "verdict": "DEV_GAIN_NOT_REPLICATED"
+}

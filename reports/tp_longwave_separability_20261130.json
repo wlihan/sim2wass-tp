@@ -1,0 +1,46 @@
+{
+  "development_groups": 114,
+  "long_groups": 14,
+  "candidate_feature_count": 156,
+  "family_wise_max_abs_pearson": 0.5214449552887226,
+  "family_wise_permutation_p": 0.0004997501249375312,
+  "top_descriptor": {
+    "index": 74,
+    "name": "temporal_centroid_ch35",
+    "pearson": 0.5214449552887228,
+    "ci_low": 0.39699751026514074,
+    "ci_high": 0.6320971816369951,
+    "spearman": 0.48975516899212257,
+    "long_pearson": 0.4100933988517604
+  },
+  "long_top_descriptor": {
+    "name": "temporal_centroid_ch35",
+    "pearson": 0.4100933988517604
+  },
+  "best_long_r_descriptor": {
+    "name": "temporal_band_6-9s_ch16",
+    "pearson": 0.7984934754435105,
+    "overall_pearson": 0.3610328980995039
+  },
+  "true_heave_peak_period": {
+    "pearson": 0.7912390517836936,
+    "ci_low": 0.69440458549176,
+    "ci_high": 0.8675951511773969
+  },
+  "true_heave_centroid_period": {
+    "pearson": -0.6967271224985981,
+    "ci_low": -0.7740650059214288,
+    "ci_high": -0.5894494411960535
+  },
+  "scale_log_peak_lambda": {
+    "pearson": 0.32247740001620606,
+    "ci_low": 0.1329021593598386,
+    "ci_high": 0.4769677316479938
+  },
+  "scale_log_dispersion_tp": {
+    "pearson": 0.322477357631642,
+    "ci_low": 0.13290198681199927,
+    "ci_high": 0.4769677305491646
+  },
+  "verdict": "LONGWAVE_VISUAL_SIGNAL_PRESENT"
+}

@@ -144,10 +144,12 @@ if [[ "$MODE" == all || "$MODE" == build ]]; then
   echo
   echo "== [1/2] 构建场景 =="
   BUILD_LOG="$LOG_DIR/sim_build.log"
+  BUILD_TIMEOUT="${SIM2WASS_BUILD_TIMEOUT:-600}"
   set +e
-  "$UNITY_BIN" -batchmode -quit -projectPath "$PROJECT" \
-    -executeMethod Sim2Wass.EditorTools.BuildPaperBScene.Build \
-    -logFile "$BUILD_LOG" >"$BUILD_LOG.console" 2>&1
+  timeout --signal=TERM --kill-after=15s "${BUILD_TIMEOUT}s" \
+    "$UNITY_BIN" -batchmode -quit -projectPath "$PROJECT" \
+      -executeMethod Sim2Wass.EditorTools.BuildPaperBScene.Build \
+      -logFile "$BUILD_LOG" >"$BUILD_LOG.console" 2>&1
   rc=$?
   set -e
   if [[ $rc -ne 0 ]]; then

@@ -5,13 +5,14 @@
 //     RenderTexture。这样走正常渲染管线，Crest 的海面 LOD 更新顺序才是对的。
 //  2. 用 Time.captureFramerate 固定时间步，保证可复现。编辑器里默认能跑到约 480 fps，
 //     不固定时间步的话导出的序列没有稳定的时间基准。
-//  3. 每帧同时落盘左右图 + 相机位姿 + 船体姿态，三者严格对应。
+//  3. 每帧同时落盘左右图 + 相机位姿 + 船体姿态 + 机体系 IMU，四者严格对应。
 //
 // 产出结构（对齐说明书的数据集契约）：
 //   <输出目录>/
 //   |- input/cam0/00000000.png ...
 //   |- input/cam1/00000000.png ...
 //   |- metadata/poses.json
+//   |- metadata/imu.json
 //   \- manifest.json
 
 using System;
@@ -73,6 +74,8 @@ namespace Sim2Wass
             public float[] cam1_world = new float[16];
             public float yawDeg, pitchDeg, rollDeg;
             public float px, py, pz;
+            public float qx, qy, qz, qw;
+            public float ax, ay, az, gx, gy, gz;
         }
 
         readonly List<FrameMeta> _frames = new List<FrameMeta>();
@@ -424,6 +427,16 @@ namespace Sim2Wass
                 meta.px = a.px;
                 meta.py = a.py;
                 meta.pz = a.pz;
+                meta.qx = a.qx;
+                meta.qy = a.qy;
+                meta.qz = a.qz;
+                meta.qw = a.qw;
+                meta.ax = a.ax;
+                meta.ay = a.ay;
+                meta.az = a.az;
+                meta.gx = a.gx;
+                meta.gy = a.gy;
+                meta.gz = a.gz;
             }
 
             _frames.Add(meta);
@@ -484,6 +497,10 @@ namespace Sim2Wass
         {
             WriteTruth();
             WriteBuoy();
+            if (Attitude != null)
+            {
+                Attitude.WriteImuJson(Path.Combine(_runDir, "metadata/imu.json"));
+            }
 
             var sb = new StringBuilder();
             sb.AppendLine("[");
@@ -499,7 +516,12 @@ namespace Sim2Wass
                 sb.AppendLine($"      \"roll_rad\": {Inv(f.rollDeg * Mathf.Deg2Rad)},");
                 sb.AppendLine($"      \"pitch_rad\": {Inv(f.pitchDeg * Mathf.Deg2Rad)},");
                 sb.AppendLine($"      \"yaw_rad\": {Inv(f.yawDeg * Mathf.Deg2Rad)},");
-                sb.AppendLine($"      \"surge_m\": {Inv(f.px)}, \"sway_m\": {Inv(f.pz)}, \"heave_m\": {Inv(f.py)}");
+                sb.AppendLine($"      \"surge_m\": {Inv(f.px)}, \"sway_m\": {Inv(f.pz)}, \"heave_m\": {Inv(f.py)},");
+                sb.AppendLine($"      \"quaternion_xyzw\": [{Inv(f.qx)}, {Inv(f.qy)}, {Inv(f.qz)}, {Inv(f.qw)}]");
+                sb.AppendLine("    },");
+                sb.AppendLine("    \"imu_body\": {");
+                sb.AppendLine($"      \"accelerometer_mps2\": [{Inv(f.ax)}, {Inv(f.ay)}, {Inv(f.az)}],");
+                sb.AppendLine($"      \"gyroscope_radps\": [{Inv(f.gx)}, {Inv(f.gy)}, {Inv(f.gz)}]");
                 sb.AppendLine("    }");
                 sb.AppendLine(i == _frames.Count - 1 ? "  }" : "  },");
             }
@@ -521,6 +543,14 @@ namespace Sim2Wass
             m2.AppendLine("  \"units\": \"meters\",");
             m2.AppendLine("  \"axis_up\": \"Y\",");
             m2.AppendLine("  \"coordinate_handedness\": \"left\",");
+            var imuFrame = Attitude != null && Attitude.Subject != null
+                ? Attitude.Subject.name
+                : "BoatProbes";
+            m2.AppendLine($"  \"imu_frame\": \"{imuFrame} local axes\",");
+            m2.AppendLine("  \"imu_path\": \"metadata/imu.json\",");
+            m2.AppendLine($"  \"imu_sample_rate_hz\": {Inv(Attitude != null ? Attitude.ImuSampleRateHz : 0f)},");
+            m2.AppendLine("  \"accelerometer_units\": \"m/s^2 proper acceleration\",");
+            m2.AppendLine("  \"gyroscope_units\": \"rad/s body angular velocity\",");
             m2.AppendLine("  \"mean_sea_plane\": {\"point\": [0,0,0], \"normal\": [0,1,0]}");
             m2.AppendLine("}");
             File.WriteAllText(Path.Combine(_runDir, "manifest.json"), m2.ToString());

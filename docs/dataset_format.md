@@ -11,7 +11,8 @@ datasets/paperb_run_000/
 │  ├─ cam0/00000000.png ...  左图，2208x1242
 │  └─ cam1/00000000.png ...  右图
 ├─ metadata/
-│  └─ poses.json             每帧左右相机 4x4 世界矩阵 + 船体姿态
+│  ├─ poses.json             每帧相机矩阵、船体姿态、四元数、同步 IMU
+│  └─ imu.json               物理步机体系比力/角速度（默认约 50 Hz）
 ├─ config/                   ← 由 Python 生成，可直接作为 WASS 的 calibdir
 │  ├─ intrinsics_00.xml      3x3
 │  ├─ intrinsics_01.xml

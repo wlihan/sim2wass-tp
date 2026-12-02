@@ -1,0 +1,86 @@
+{
+  "version": 2,
+  "generated_at": "2026-11-20T09:10:59+08:00",
+  "source": "run globs",
+  "run_count": 1,
+  "available_runs": 1,
+  "resolved_group_count": 1,
+  "candidate_group_count": 0,
+  "file_verified_group_count": 1,
+  "file_verified_candidate_group_count": 0,
+  "file_verified_run_count": 1,
+  "metadata_ready_run_count": 0,
+  "status": {
+    "usable": 1
+  },
+  "modes": {
+    "moving": 1
+  },
+  "coverage": {
+    "tp": {
+      "[6,8)": 1
+    },
+    "hs": {
+      "[1.5,2)": 1
+    },
+    "directions": {
+      "0": 1
+    },
+    "modes": {
+      "moving": 1
+    },
+    "multirun_groups": 0,
+    "config_conflicts": 0
+  },
+  "candidate_coverage": {
+    "tp": {},
+    "hs": {},
+    "directions": {},
+    "modes": {},
+    "multirun_groups": 0,
+    "config_conflicts": 0
+  },
+  "groups": [
+    {
+      "group_id": "imu_native_hr_smoke_v2",
+      "runs": 1,
+      "usable_runs": 1,
+      "tp_s": 6.0,
+      "hs_m": 1.768032540505954,
+      "directions": "0",
+      "speeds": "0.5",
+      "modes": "moving",
+      "configs": "a4b05edda424",
+      "candidate": false
+    }
+  ],
+  "runs": [
+    {
+      "name": "imu_native_hr_smoke_v2_20261120",
+      "path": "/media/lyh/新加卷/sim2wass_datasets/imu_native_hr_smoke_v2_20261120",
+      "available": true,
+      "status": "usable",
+      "group_id": "imu_native_hr_smoke_v2",
+      "original_group_id": "imu_native_hr_smoke_v2",
+      "errors": "",
+      "warnings": "smoke_run",
+      "platform_mode": "moving",
+      "tp_s": 6.0,
+      "hs_m": 1.768032540505954,
+      "wave_dir_deg": 0.0,
+      "speed_mps": 0.5,
+      "seed": "7777",
+      "dt_s": 0.5,
+      "frames_cam0": 60,
+      "frames_manifest": 60,
+      "image_bytes": 208761031,
+      "config_fingerprint": "a4b05edda424",
+      "label_source": "full spectrum (truth/stats.json)",
+      "label_cycles": 5.0,
+      "label_reestimated": false,
+      "label_delta_s": NaN,
+      "manifest_sha256": "",
+      "buoy_sha256": ""
+    }
+  ]
+}

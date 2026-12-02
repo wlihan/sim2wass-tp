@@ -1,0 +1,18 @@
+{
+  "verdict": "SEED_GENERALIZATION_DOMINANT",
+  "pair_count": 12,
+  "complete_pairs": 12,
+  "max_abs_tp_label_difference_s": 0.0,
+  "median_abs_tp_label_difference_s": 0.0,
+  "max_abs_hs_label_difference_m": 0.0,
+  "max_abs_feature_difference": 0.0,
+  "replay_feature_distance_to_dev_loo_ratio": 0.0,
+  "max_abs_ridge_prediction_difference_s": 0.0,
+  "ridge_params": {
+    "lambda": 30.0
+  },
+  "ridge_development_group_cv_mae_s": 0.714458831555101,
+  "external_validation_raw_nearest_distance_ratio": 1.5835288249789714,
+  "external_validation_conditional_nearest_distance_ratio": 1.717119695055206,
+  "external_validation_tp_standardized_mean_difference": 0.9032118604037251
+}

@@ -1,0 +1,27 @@
+{
+  "batch": "reports",
+  "core_groups": 16,
+  "long_groups": 7,
+  "lambda": 30.0,
+  "visual_overall_mae": 1.0648086573151643,
+  "visual_long_mae": 1.411761926046624,
+  "true_fusion_overall_mae": 0.7815870106567064,
+  "true_fusion_long_mae": 0.8392179787331147,
+  "integrated_overall_mae": 0.8122048709647508,
+  "integrated_long_mae": 0.9563881564814068,
+  "acc_overall_mae": 0.8311084305587475,
+  "acc_long_mae": 0.9811644196775313,
+  "combined_overall_mae": 0.7995749303517448,
+  "combined_long_mae": 0.9381813880055577,
+  "persistence_overall_mae": 1.5684283749617602,
+  "persistence_long_mae": 1.463827025408227,
+  "verdict": "HYBRID_BLIND_SUPPORTED",
+  "checks": {
+    "combined_beats_visual_overall": true,
+    "combined_beats_visual_long": true,
+    "combined_beats_persistence_overall": true,
+    "combined_beats_persistence_long": true,
+    "within_true_upper_overall": true,
+    "within_true_upper_long": true
+  }
+}

@@ -32,6 +32,39 @@ cd ~/sim2wass
 现有两个 run 其实是同一个海况（wind=150），指标没有科学意义，
 这个命令只用来确认整条链路（读数据 -> 前向 -> 反向 -> 评估 -> 滑窗）能跑通。
 
+## 数据审计与学习曲线
+
+数据扩量前先审计独立波浪组、标签和覆盖：
+
+```bash
+~/miniconda3/envs/sim2wass/bin/python -m viat.data_audit \
+  --dataset-root '/media/lyh/新加卷/sim2wass_datasets' \
+  --relabel missing
+```
+
+审计通过后，用学习曲线判断误差是否随独立组数量下降：
+
+```bash
+~/miniconda3/envs/sim2wass/bin/python -m viat.group_learning_curve \
+  --runs '/media/lyh/新加卷/sim2wass_datasets/tpvar_*' \
+         '/media/lyh/新加卷/sim2wass_datasets/tier0_tp*' \
+         '/media/lyh/新加卷/sim2wass_datasets/tier1_tp*' \
+         '/media/lyh/新加卷/sim2wass_datasets/tier1b_tp*' \
+         '/media/lyh/新加卷/sim2wass_datasets/dir_tp*' \
+         '/media/lyh/新加卷/sim2wass_datasets/enc_dir90_*' \
+         '/media/lyh/新加卷/sim2wass_datasets/tp_pilot_tp*' \
+         '/media/lyh/新加卷/sim2wass_datasets/tp_balance_long*' \
+         '/media/lyh/新加卷/sim2wass_datasets/tp_balance_short*' \
+         '/media/lyh/新加卷/sim2wass_datasets/tp_balance_low*' \
+         '/media/lyh/新加卷/sim2wass_datasets/tp_balance_high*' \
+         '/media/lyh/新加卷/sim2wass_datasets/tp_balance_mode*' \
+  --sequence-length 60 \
+  --group-counts 10 20 40 60 80 91 --repeats 10
+```
+
+完整检查点和扩量条件见
+[`docs/data_quality_workflow.md`](../docs/data_quality_workflow.md)。
+
 ## 生成真正的多海况数据集
 
 ```bash

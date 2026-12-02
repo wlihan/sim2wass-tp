@@ -34,7 +34,8 @@ Crest 自带的 `Crest.Spline.Spline` 接口耦合较深且有编辑器校验逻
    RenderTexture。这样走正常渲染管线，Crest 的海面 LOD 更新顺序才是对的。
 2. **渲染步长与物理步长解耦**。用 `Time.captureFramerate` 固定采样时间步，
    **绝不改 `Time.fixedDeltaTime`**。
-3. 每帧同时落盘左右图 + 相机位姿 + 船体姿态，三者严格对应。
+3. 每帧同时落盘左右图 + 相机位姿 + 船体姿态 + 同步 IMU 索引；
+   另有约 50 Hz 的物理步 IMU。
 
 ### 产出结构
 
@@ -43,11 +44,15 @@ datasets/<运行名>/
 ├─ input/cam0/00000000.png ...
 ├─ input/cam1/00000000.png ...
 ├─ metadata/poses.json
+├─ metadata/imu.json
 └─ manifest.json
 ```
 
-`poses.json` 每帧含左右相机的 4×4 世界矩阵（行主序）与船体姿态；
-`manifest.json` 含内参、基线、帧率、坐标系约定。
+`poses.json` 每帧含左右相机的 4×4 世界矩阵（行主序）、船体姿态和
+`quaternion_xyzw`；`imu_body` 是该帧的轻量同步索引。
+`imu.json` 在 Unity `FixedUpdate` 频率（默认 50 Hz）记录机体系比力与角速度；
+首条 `acceleration_valid=false` 样本没有前一步速度差分，消费端必须显式处理。
+`manifest.json` 声明内参、基线、帧率、IMU 路径、采样率、坐标和单位。
 
 ## 3. 踩过的两个坑（都由导出数据直接暴露）
 
