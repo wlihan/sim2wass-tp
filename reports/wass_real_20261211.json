@@ -1,0 +1,190 @@
+{
+  "wass_root": "/home/lyh/桌面/wyh/sample2017/2017",
+  "cam1_frames_used": 4500,
+  "model_rate_hz": 2.0,
+  "windows": [
+    {
+      "window": 0,
+      "start_s": 0.0,
+      "tp_visual": -8.489550662830146,
+      "tp_direct": 90.0,
+      "tp_wass_90s": 6.000000000000085,
+      "error_vs_wass_90s": -14.489550662830231,
+      "feature_shift": {
+        "peak": {
+          "mean_abs_z": 3.796429125820811,
+          "max_abs_z": 22.416355965468057,
+          "fraction_abs_z_gt3": 0.41025641025641024
+        },
+        "centroid": {
+          "mean_abs_z": 6.87343266034475,
+          "max_abs_z": 28.95301640640977,
+          "fraction_abs_z_gt3": 0.5897435897435898
+        },
+        "entropy": {
+          "mean_abs_z": 1.121626454164445,
+          "max_abs_z": 3.1916238186868764,
+          "fraction_abs_z_gt3": 0.02564102564102564
+        },
+        "band_power": {
+          "mean_abs_z": 1.5213213370525573,
+          "max_abs_z": 8.210732620794662,
+          "fraction_abs_z_gt3": 0.12179487179487179
+        },
+        "overall": {
+          "mean_abs_z": 2.553824798362891,
+          "max_abs_z": 28.95301640640977,
+          "fraction_abs_z_gt3": 0.21611721611721613
+        }
+      }
+    },
+    {
+      "window": 1,
+      "start_s": 90.0,
+      "tp_visual": -3.554793646106816,
+      "tp_direct": 90.0,
+      "tp_wass_90s": 5.294117647058522,
+      "error_vs_wass_90s": -8.848911293165338,
+      "feature_shift": {
+        "peak": {
+          "mean_abs_z": 4.6521006319077385,
+          "max_abs_z": 22.416355965468057,
+          "fraction_abs_z_gt3": 0.717948717948718
+        },
+        "centroid": {
+          "mean_abs_z": 5.663505248447176,
+          "max_abs_z": 17.18603987116074,
+          "fraction_abs_z_gt3": 0.5384615384615384
+        },
+        "entropy": {
+          "mean_abs_z": 0.8553116664939362,
+          "max_abs_z": 2.6654920003660223,
+          "fraction_abs_z_gt3": 0.0
+        },
+        "band_power": {
+          "mean_abs_z": 1.4561447502968947,
+          "max_abs_z": 6.523166872281422,
+          "fraction_abs_z_gt3": 0.09615384615384616
+        },
+        "overall": {
+          "mean_abs_z": 2.4279280782909183,
+          "max_abs_z": 22.416355965468057,
+          "fraction_abs_z_gt3": 0.23443223443223443
+        }
+      }
+    },
+    {
+      "window": 2,
+      "start_s": 180.0,
+      "tp_visual": -5.026913474975252,
+      "tp_direct": 90.0,
+      "tp_wass_90s": 5.999999999999659,
+      "error_vs_wass_90s": -11.026913474974911,
+      "feature_shift": {
+        "peak": {
+          "mean_abs_z": 4.948364542490563,
+          "max_abs_z": 22.416355965468057,
+          "fraction_abs_z_gt3": 0.7948717948717948
+        },
+        "centroid": {
+          "mean_abs_z": 7.191271212048879,
+          "max_abs_z": 21.167164235634772,
+          "fraction_abs_z_gt3": 0.8205128205128205
+        },
+        "entropy": {
+          "mean_abs_z": 1.3216354355937439,
+          "max_abs_z": 3.2060831337705915,
+          "fraction_abs_z_gt3": 0.02564102564102564
+        },
+        "band_power": {
+          "mean_abs_z": 1.5289857866959173,
+          "max_abs_z": 5.522463829630504,
+          "fraction_abs_z_gt3": 0.11538461538461539
+        },
+        "overall": {
+          "mean_abs_z": 2.796744905273836,
+          "max_abs_z": 22.416355965468057,
+          "fraction_abs_z_gt3": 0.30036630036630035
+        }
+      }
+    },
+    {
+      "window": 3,
+      "start_s": 270.0,
+      "tp_visual": -15.906703063181952,
+      "tp_direct": 90.0,
+      "tp_wass_90s": 6.428571428572891,
+      "error_vs_wass_90s": -22.335274491754845,
+      "feature_shift": {
+        "peak": {
+          "mean_abs_z": 4.986792477813842,
+          "max_abs_z": 22.416355965468057,
+          "fraction_abs_z_gt3": 0.8205128205128205
+        },
+        "centroid": {
+          "mean_abs_z": 11.483843676681378,
+          "max_abs_z": 35.38945129327858,
+          "fraction_abs_z_gt3": 0.8974358974358975
+        },
+        "entropy": {
+          "mean_abs_z": 2.3386054009887967,
+          "max_abs_z": 3.759618219066945,
+          "fraction_abs_z_gt3": 0.1794871794871795
+        },
+        "band_power": {
+          "mean_abs_z": 1.8627932784867198,
+          "max_abs_z": 9.498526201356949,
+          "fraction_abs_z_gt3": 0.1282051282051282
+        },
+        "overall": {
+          "mean_abs_z": 3.7514878099186992,
+          "max_abs_z": 35.38945129327858,
+          "fraction_abs_z_gt3": 0.3443223443223443
+        }
+      }
+    },
+    {
+      "window": 4,
+      "start_s": 360.0,
+      "tp_visual": -8.354594998189542,
+      "tp_direct": 90.0,
+      "tp_wass_90s": 6.428571428572891,
+      "error_vs_wass_90s": -14.783166426762433,
+      "feature_shift": {
+        "peak": {
+          "mean_abs_z": 5.003529677969914,
+          "max_abs_z": 22.416355965468057,
+          "fraction_abs_z_gt3": 0.8205128205128205
+        },
+        "centroid": {
+          "mean_abs_z": 8.94574659321034,
+          "max_abs_z": 28.680682054579666,
+          "fraction_abs_z_gt3": 0.9743589743589743
+        },
+        "entropy": {
+          "mean_abs_z": 2.8086752016804404,
+          "max_abs_z": 5.8490285561986655,
+          "fraction_abs_z_gt3": 0.358974358974359
+        },
+        "band_power": {
+          "mean_abs_z": 1.7023461458862885,
+          "max_abs_z": 6.826460357490754,
+          "fraction_abs_z_gt3": 0.09615384615384616
+        },
+        "overall": {
+          "mean_abs_z": 3.366762293772264,
+          "max_abs_z": 28.680682054579666,
+          "fraction_abs_z_gt3": 0.3626373626373626
+        }
+      }
+    }
+  ],
+  "full_prediction_mean": -8.266511169056741,
+  "full_prediction_median": -8.354594998189542,
+  "tp_wass_full_450s": 6.617647058823154,
+  "full_error_mean": -14.884158227879896,
+  "full_error_median": -14.972242057012696,
+  "artifact": "models/tp_vision_raw_20261211.npz",
+  "manifest": "reports/tp_vision_raw_20261211.json",
+  "note": "WASS Z is a reconstruction reference, not independent truth."
+}

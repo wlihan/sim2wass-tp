@@ -18,7 +18,7 @@ set -euo pipefail
 
 ROOT=/home/lyh/sim2wass
 UNITY_BIN="$HOME/Unity/Hub/Editor/2022.3.61f1/Editor/Unity"
-PROJECT="$ROOT/sim"
+PROJECT="${SIM2WASS_SIM_PROJECT:-$ROOT/sim}"
 LOG_DIR="$ROOT/logs"
 
 CONFIG="$ROOT/configs/sim.env"

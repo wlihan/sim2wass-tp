@@ -15,10 +15,16 @@ from scipy.signal import welch
 TEMPORAL_FEATURE_DIM = (3 + 36) * 7
 
 
-def spectral_features(x: np.ndarray, fs: float) -> tuple[np.ndarray, float]:
-    """x: [T,N]。返回每列谱形状特征，以及列平均谱的峰周期。"""
+def spectral_features(
+    x: np.ndarray, fs: float, nperseg_cap: int | None = 64,
+) -> tuple[np.ndarray, float]:
+    """x: [T,N]。返回每列谱形状特征，以及列平均谱的峰周期。
+
+    ``nperseg_cap`` 默认 64，保持 30 s 训练缓存的行为不变；传 ``None``
+    则用整段窗口，90 s 上下文不会在 32 s 处被截断。
+    """
     t, n = x.shape
-    nperseg = min(t, 64)
+    nperseg = t if nperseg_cap is None else min(t, nperseg_cap)
     f, p = welch(
         x, fs=fs, axis=0, nperseg=nperseg,
         noverlap=nperseg // 2, detrend="linear", scaling="density",
@@ -54,7 +60,11 @@ def spectral_features(x: np.ndarray, fs: float) -> tuple[np.ndarray, float]:
     return feats, direct_tp
 
 
-def extract_window_features(frames: np.ndarray, dt: float) -> tuple[np.ndarray, float]:
+def extract_window_features(
+    frames: np.ndarray,
+    dt: float,
+    nperseg_cap: int | None = 64,
+) -> tuple[np.ndarray, float]:
     """frames: [T,3,S,S] uint8。"""
     t = frames.shape[0]
     gray = np.asarray(frames, dtype=np.float32).mean(axis=1) / 255.0
@@ -71,14 +81,16 @@ def extract_window_features(frames: np.ndarray, dt: float) -> tuple[np.ndarray, 
         ),
     ])
     temporal = np.concatenate([global_stats, grid.reshape(t, -1)], axis=1)
-    return spectral_features(temporal, 1.0 / dt)
+    return spectral_features(temporal, 1.0 / dt, nperseg_cap=nperseg_cap)
 
 
 def extract_run_features(frames: np.ndarray, dt: float, sequence_length: int,
-                         stride: int) -> tuple[np.ndarray, np.ndarray]:
+                         stride: int,
+                         nperseg_cap: int | None = 64) -> tuple[np.ndarray, np.ndarray]:
     rows, direct = [], []
     for start in range(0, len(frames) - sequence_length + 1, max(1, stride)):
-        f, tp = extract_window_features(frames[start:start + sequence_length], dt)
+        f, tp = extract_window_features(
+            frames[start:start + sequence_length], dt, nperseg_cap=nperseg_cap)
         rows.append(f)
         direct.append(tp)
     return np.asarray(rows, np.float32), np.asarray(direct, np.float32)

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libwass_lib.a CMakeFiles/wass_lib.dir/hires_timer.cpp.o CMakeFiles/wass_lib.dir/epipolar.cpp.o
+/usr/bin/ranlib libwass_lib.a

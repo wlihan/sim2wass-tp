@@ -1,0 +1,86 @@
+[
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_lib",
+  "command": "/usr/bin/c++  -I/home/lyh/sim2wass/stripwass/build/wass_lib/../include -I/home/lyh/sim2wass/stripwass/src/wass_lib/../include -I/usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_lib.dir/hires_timer.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_lib/hires_timer.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_lib/hires_timer.cpp",
+  "output": "wass_lib/CMakeFiles/wass_lib.dir/hires_timer.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_lib",
+  "command": "/usr/bin/c++  -I/home/lyh/sim2wass/stripwass/build/wass_lib/../include -I/home/lyh/sim2wass/stripwass/src/wass_lib/../include -I/usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_lib.dir/epipolar.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_lib/epipolar.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_lib/epipolar.cpp",
+  "output": "wass_lib/CMakeFiles/wass_lib.dir/epipolar.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_prepare",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_prepare/../include -I/home/lyh/sim2wass/stripwass/src/wass_prepare/../include -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_prepare.dir/wass_prepare.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_prepare/wass_prepare.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_prepare/wass_prepare.cpp",
+  "output": "wass_prepare/CMakeFiles/wass_prepare.dir/wass_prepare.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_prepare",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_prepare/../include -I/home/lyh/sim2wass/stripwass/src/wass_prepare/../include -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_prepare.dir/home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp.o -c /home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp",
+  "output": "wass_prepare/CMakeFiles/wass_prepare.dir/home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_match",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_match.dir/wass_match.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_match/wass_match.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_match/wass_match.cpp",
+  "output": "wass_match/CMakeFiles/wass_match.dir/wass_match.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_match",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_match.dir/FeatureSet.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_match/FeatureSet.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_match/FeatureSet.cpp",
+  "output": "wass_match/CMakeFiles/wass_match.dir/FeatureSet.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_match",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_match.dir/GTMatcher.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_match/GTMatcher.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_match/GTMatcher.cpp",
+  "output": "wass_match/CMakeFiles/wass_match.dir/GTMatcher.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_match",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_match.dir/iidyn.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_match/iidyn.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_match/iidyn.cpp",
+  "output": "wass_match/CMakeFiles/wass_match.dir/iidyn.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_match",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../include -I/home/lyh/sim2wass/stripwass/src/wass_match/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_match.dir/home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp.o -c /home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp",
+  "output": "wass_match/CMakeFiles/wass_match.dir/home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_stereo",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_stereo.dir/wass_stereo.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_stereo/wass_stereo.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_stereo/wass_stereo.cpp",
+  "output": "wass_stereo/CMakeFiles/wass_stereo.dir/wass_stereo.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_stereo",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_stereo.dir/AdaptiveStripStereo.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_stereo/AdaptiveStripStereo.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_stereo/AdaptiveStripStereo.cpp",
+  "output": "wass_stereo/CMakeFiles/wass_stereo.dir/AdaptiveStripStereo.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_stereo",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_stereo.dir/PovMesh.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_stereo/PovMesh.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_stereo/PovMesh.cpp",
+  "output": "wass_stereo/CMakeFiles/wass_stereo.dir/PovMesh.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_stereo",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_stereo.dir/stereorectify.cpp.o -c /home/lyh/sim2wass/stripwass/src/wass_stereo/stereorectify.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/src/wass_stereo/stereorectify.cpp",
+  "output": "wass_stereo/CMakeFiles/wass_stereo.dir/stereorectify.cpp.o"
+},
+{
+  "directory": "/home/lyh/sim2wass/stripwass/build/wass_stereo",
+  "command": "/usr/bin/c++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_DATE_TIME_DYN_LINK -DBOOST_DATE_TIME_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -I/home/lyh/sim2wass/stripwass/build/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../include -I/home/lyh/sim2wass/stripwass/src/wass_stereo/../wass_lib -I/home/lyh/sim2wass/stripwass/ext/incfg -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++11 -o CMakeFiles/wass_stereo.dir/home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp.o -c /home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp",
+  "file": "/home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp",
+  "output": "wass_stereo/CMakeFiles/wass_stereo.dir/home/lyh/sim2wass/stripwass/ext/incfg/incfg.cpp.o"
+}
+]

@@ -1,0 +1,6 @@
+# Ignore editor files
+.idea/
+.vsconfig/
+.vscode/
+.mono/
+*.code-workspace
